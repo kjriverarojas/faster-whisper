@@ -1,0 +1,35 @@
+{
+    "extractor": {
+        "base-directory": "~/media-library/gallery-dl",
+        "directory": ["{category}", "{date|_now:%Y-%m-%d}"],
+        "skip": true,
+        "retries": 4,
+        "timeout": 30,
+        "user-agent": "auto",
+        "ytdl": {
+            "enabled": true,
+            "module": "yt_dlp"
+        },
+        "postprocessors": [
+            {"name": "metadata", "mode": "json", "event": "file"},
+            {"name": "mtime"}
+        ],
+        "pixiv": {
+            "postprocessors": [
+                {"name": "metadata", "mode": "json", "event": "file"},
+                {"name": "ugoira", "extension": "webm", "keep-files": true}
+            ]
+        }
+    },
+    "downloader": {
+        "ytdl": {
+            "module": "yt_dlp",
+            "format": "bv*+ba/b",
+            "forward-cookies": true
+        }
+    },
+    "output": {
+        "mode": "pipe",
+        "log": "[{name}][{levelname}] {message}"
+    }
+}
