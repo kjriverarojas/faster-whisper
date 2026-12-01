@@ -49,9 +49,16 @@ if ! deno --version 2>/dev/null | grep -q "deno $DENO_VER"; then
   else echo "WARN: npm not found; install Deno to use YouTube"; fi
 fi
 
-# 5. Whisper Small model, pinned revision (needs huggingface.co, us.aws.cdn.hf.co)
-python3 -c "from huggingface_hub import snapshot_download as d; d('Systran/faster-whisper-small', revision='$MODEL_REV')" \
-  || echo "WARN: Small model not downloaded (Hugging Face hosts allowed?)"
+# 5. Whisper Small model, pinned revision. Needs huggingface.co plus the CDN it
+#    redirects to (us.aws.cdn.hf.co or us.gcp.cdn.hf.co). Up to 3 tries,
+#    alternating Xet and plain HTTP downloads.
+GET_MODEL="from huggingface_hub import snapshot_download as d; d('Systran/faster-whisper-small', revision='$MODEL_REV')"
+MODEL_OK=
+for XET in 0 1 0; do
+  HF_HUB_DISABLE_XET=$XET python3 -c "$GET_MODEL" >/dev/null 2>&1 && { MODEL_OK=1; break; }
+  sleep 5
+done
+[ -n "$MODEL_OK" ] || echo "WARN: Small model not downloaded (Hugging Face hosts allowed?)"
 
 # 6. Commands, skill, gallery-dl config (an existing user config is kept)
 [ -f "$FW/tools/media_transcribe.py" ] && install -m 755 "$FW/tools/media_transcribe.py" /usr/local/bin/media-transcribe

@@ -19,7 +19,7 @@ here.
 | Purpose | Hosts | Status |
 | --- | --- | --- |
 | pip, npm (Deno), apt | pypi.org, files.pythonhosted.org, registry.npmjs.org, Ubuntu mirrors | allowed by default (package managers); verified |
-| Whisper model | huggingface.co, us.aws.cdn.hf.co | allowed; verified (both Xet and plain HTTP go to us.aws.cdn.hf.co) |
+| Whisper model | huggingface.co, us.aws.cdn.hf.co, us.gcp.cdn.hf.co | allowed; verified. Hugging Face redirects to either CDN (a fresh container got us.gcp.cdn.hf.co), so both are needed. setup.sh retries up to 3 times. |
 | (added earlier, not needed by the verified path) | cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, transfer.xethub.hf.co, cdn-lfs.hf.co, cdn-lfs-us-1.hf.co | allowed; can be removed |
 | skill bootstrap (`git clone`), GitHub files | github.com, raw.githubusercontent.com | reachable by default; verified |
 
