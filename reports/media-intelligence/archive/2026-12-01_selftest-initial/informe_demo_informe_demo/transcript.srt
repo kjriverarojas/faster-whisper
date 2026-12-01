@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:05,900
+Bienvenido al informe trimestral. Este año vendimos 1.150 animales.
+
+2
+00:00:07,550 --> 00:00:12,910
+Next, the roadmap. We plan to launch the new product on March 15th.
+
+3
+00:00:14,270 --> 00:00:18,070
+Como próximo paso, vamos a contratar los ingenieros.

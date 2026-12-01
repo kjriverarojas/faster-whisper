@@ -1,0 +1,15 @@
+[
+  {
+    "title": "new-invoice [new-invoice]",
+    "kind": "video",
+    "out_dir": "<scratch>/real/out/new-invoice_new-invoice",
+    "report": "<scratch>/real/out/new-invoice_new-invoice/report.md",
+    "brief": "<scratch>/real/out/new-invoice_new-invoice/claude_brief.md",
+    "language": null,
+    "scenes": 4,
+    "timings": {
+      "frames": 1.03,
+      "ocr": 8.19
+    }
+  }
+]

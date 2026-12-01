@@ -1,0 +1,186 @@
+{
+  "title": "dns-poster",
+  "kind": "image",
+  "path": "~/media-library/gallery-dl/directlink/2026-12-01/raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg",
+  "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95",
+  "source": {
+    "downloader": "gallery-dl",
+    "domain": "raw.githubusercontent.com",
+    "path": "kjriverarojas/explainroo/main/docs/media",
+    "query": null,
+    "fragment": null,
+    "filename": "dns-poster",
+    "extension": "jpg",
+    "category": "directlink",
+    "subcategory": "githubusercontent.com",
+    "source_url": "https://raw.githubusercontent.com/kjriverarojas/explainroo/main/docs/media/dns-poster.jpg",
+    "sha256": "a034ef9560b30efe8f25290d99253518559c4355985b3c2a7823d569b2539563",
+    "cached": true
+  },
+  "probe": {
+    "duration": 0.04,
+    "format": "image2",
+    "size_bytes": 94319,
+    "bit_rate": 18863800,
+    "tags": {},
+    "video": [
+      {
+        "codec_name": "mjpeg",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "25/1",
+        "pix_fmt": "yuvj444p"
+      }
+    ],
+    "audio": []
+  },
+  "source_sha256": "a034ef9560b30efe8f25290d99253518559c4355985b3c2a7823d569b2539563",
+  "hardware": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "timings": {
+    "ocr": 0.0
+  },
+  "resumed_stages": [
+    "ocr"
+  ],
+  "cache_hits": [],
+  "ocr_spans": [],
+  "images": [
+    {
+      "index": 0,
+      "path": "~/media-library/gallery-dl/directlink/2026-12-01/raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg",
+      "ocr": {
+        "text": "What is the address of example.com? Y\nResolver\nthe IP address .com servers\nE\nyour browser\n8\nsaved for the next request\nName server\nexplainroo.com",
+        "lines": [
+          {
+            "text": "What is the address of example.com? Y",
+            "conf": 92.6,
+            "box": [
+              423,
+              62,
+              510,
+              34
+            ]
+          },
+          {
+            "text": "Resolver",
+            "conf": 96.0,
+            "box": [
+              488,
+              385,
+              91,
+              22
+            ]
+          },
+          {
+            "text": "the IP address .com servers",
+            "conf": 90.4,
+            "box": [
+              741,
+              405,
+              327,
+              16
+            ]
+          },
+          {
+            "text": "E",
+            "conf": 83.0,
+            "box": [
+              404,
+              97,
+              6,
+              15
+            ]
+          },
+          {
+            "text": "your browser",
+            "conf": 96.0,
+            "box": [
+              104,
+              436,
+              125,
+              28
+            ]
+          },
+          {
+            "text": "8",
+            "conf": 93.0,
+            "box": [
+              507,
+              493,
+              51,
+              55
+            ]
+          },
+          {
+            "text": "saved for the next request",
+            "conf": 95.6,
+            "box": [
+              419,
+              561,
+              230,
+              26
+            ]
+          },
+          {
+            "text": "Name server",
+            "conf": 96.0,
+            "box": [
+              933,
+              592,
+              134,
+              21
+            ]
+          },
+          {
+            "text": "explainroo.com",
+            "conf": 88.0,
+            "box": [
+              1139,
+              676,
+              108,
+              20
+            ]
+          }
+        ],
+        "word_count": 25,
+        "mean_conf": 92.9,
+        "variant": "gray",
+        "langs": "spa+eng",
+        "size": [
+          1280,
+          720
+        ]
+      }
+    }
+  ],
+  "original_unmodified": true,
+  "timeline": [],
+  "keywords": [
+    "com",
+    "address",
+    "example",
+    "resolver",
+    "servers",
+    "browser",
+    "saved",
+    "next",
+    "request",
+    "name",
+    "server",
+    "explainroo"
+  ],
+  "files": [
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/onscreen_text.txt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/onscreen_text.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/onscreen_text.json",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/report.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/report.txt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/claude_brief.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/analysis.json"
+  ],
+  "claude_analysis": "### Summary\nA chalkboard-style explainer diagram (explainroo.com) of how DNS resolves \"example.com\". The browser asks a resolver, which queries the root server, the .com servers and finally the domain's name server; the name server returns the IP address, and the resolver caches it (\"saved for the next request\").\n\n### Key points\n- Question at the top: \"What is the address of example.com?\" (with a check mark: answered).\n- Flow: your browser ↔ Resolver → Root server → .com servers → Name server, which returns \"the IP address\" to the resolver.\n- Caching: the database icon under the resolver is labelled \"saved for the next request\".\n\n### Structured notes\n- Actors: browser, resolver, root server, TLD (.com) servers, authoritative name server.\n- Colour code: yellow = resolver and the answer path, blue = root, green = .com, pink = name server.\n\n### Visual observations\n- The arrows show the resolver doing all lookups (iterative resolution); the browser talks only to the resolver.\n\n### Actionable insights / next steps\n- Suitable as a thumbnail or cover for a DNS explainer; the OCR text can serve as alt text, after adding \"Root server\".\n\n### Uncertainties\n- OCR missed the \"Root server\" label (light text on a blue-grey box) and read stray characters (\"Y\", \"E\", \"8\") from icons; those were checked against the image."
+}

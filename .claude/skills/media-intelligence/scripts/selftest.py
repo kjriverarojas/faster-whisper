@@ -106,11 +106,12 @@ def main():
 
     check("pipeline exit code 0", res.returncode == 0, res.returncode)
     index = json.loads((out / "index.json").read_text())
-    check("two items processed", len(index) == 2, [i["kind"] for i in index])
-    vid = next((i for i in index if i["kind"] == "video"), None)
-    img = next((i for i in index if i["kind"] == "image"), None)
+    check("two items processed", len(index) == 2 and all(i["status"] == "ok" for i in index),
+          [(i.get("kind"), i["status"]) for i in index])
+    vid = next((i for i in index if i.get("kind") == "video"), None)
+    img = next((i for i in index if i.get("kind") == "image"), None)
     if vid:
-        a = json.loads((Path(vid["out_dir"]) / "analysis.json").read_text())
+        a = json.loads((Path(vid["out_dir"]).expanduser() / "analysis.json").read_text())
         check("downloaded via yt-dlp into library/yt-dlp/<source>/<date>/",
               "/yt-dlp/" in a["path"], a["path"])
         tr = a.get("transcript") or {}
@@ -135,9 +136,9 @@ def main():
                   "onscreen_text.json", "combined.srt", "combined.vtt",
                   "report.md", "report.txt", "claude_brief.md", "analysis.json",
                   "contact_sheet_01.jpg"):
-            check(f"output {f}", (Path(vid["out_dir"]) / f).exists())
+            check(f"output {f}", (Path(vid["out_dir"]).expanduser() / f).exists())
     if img:
-        a = json.loads((Path(img["out_dir"]) / "analysis.json").read_text())
+        a = json.loads((Path(img["out_dir"]).expanduser() / "analysis.json").read_text())
         check("image downloaded via gallery-dl", "/gallery-dl/" in a["path"], a["path"])
         t = a["images"][0]["ocr"]["text"].lower()
         check("image OCR (Spanish accents + time)", "reunión" in t and "9:00" in t, t.replace("\n", " / "))

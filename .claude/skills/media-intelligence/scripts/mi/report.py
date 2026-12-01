@@ -13,6 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from .state import portable, write_json
 from .transcribe import ts, write_vtt, write_srt
 
 STOP = set("""
@@ -126,14 +127,14 @@ def write_outputs(item, out_dir):
         write_vtt(cues, out / "combined.vtt")
         files += [out / "combined.srt", out / "combined.vtt"]
 
-    md, txt = render_report(item)
-    (out / "report.md").write_text(md, encoding="utf-8")
-    (out / "report.txt").write_text(txt, encoding="utf-8")
-    (out / "claude_brief.md").write_text(render_brief(item, out), encoding="utf-8")
     files += [out / "report.md", out / "report.txt", out / "claude_brief.md"]
     item["files"] = [str(f) for f in files] + [str(out / "analysis.json")]
-    (out / "analysis.json").write_text(
-        json.dumps(item, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    md, txt = render_report(item)
+    (out / "report.md").write_text(portable(md), encoding="utf-8")
+    (out / "report.txt").write_text(portable(txt), encoding="utf-8")
+    (out / "claude_brief.md").write_text(portable(render_brief(item, out)),
+                                         encoding="utf-8")
+    write_json(out / "analysis.json", item, make_portable=True)
     return item["files"]
 
 

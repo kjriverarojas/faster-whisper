@@ -1,0 +1,1012 @@
+{
+  "title": "new-invoice",
+  "kind": "video",
+  "path": "~/media-library/yt-dlp/Generic/2026-12-01/new-invoice [new-invoice].webm",
+  "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f",
+  "source": {
+    "downloader": "yt-dlp",
+    "id": "new-invoice",
+    "title": "new-invoice",
+    "webpage_url": "https://raw.githubusercontent.com/kjriverarojas/explainroo/main/examples/recording-demo/assets/recordings/new-invoice.webm",
+    "extractor_key": "Generic",
+    "vcodec": "none",
+    "format": "webm - audio only",
+    "source_url": "https://raw.githubusercontent.com/kjriverarojas/explainroo/main/examples/recording-demo/assets/recordings/new-invoice.webm",
+    "sha256": "be00290f9bb9ac0a0170fccb7dab6346f9cf23ded3228b9ce06782604c7976f4",
+    "cached": true
+  },
+  "probe": {
+    "duration": 23.36,
+    "format": "matroska,webm",
+    "size_bytes": 632748,
+    "bit_rate": 216694,
+    "tags": {
+      "creation_time": "2026-11-09T21:54:26.275000Z",
+      "ENCODER": "Lavf61.1.100"
+    },
+    "video": [
+      {
+        "codec_name": "vp8",
+        "width": 982,
+        "height": 540,
+        "avg_frame_rate": "25/1",
+        "pix_fmt": "yuv420p"
+      }
+    ],
+    "audio": []
+  },
+  "source_sha256": "be00290f9bb9ac0a0170fccb7dab6346f9cf23ded3228b9ce06782604c7976f4",
+  "hardware": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "timings": {
+    "frames": 0.0,
+    "ocr": 0.0
+  },
+  "resumed_stages": [
+    "vision",
+    "ocr"
+  ],
+  "cache_hits": [],
+  "vision": {
+    "video": {
+      "width": 982,
+      "height": 540,
+      "fps": 25.0,
+      "duration": 23.36
+    },
+    "sample_fps": 2.0,
+    "scene_threshold": 0.35,
+    "scenes_detected": 4,
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 1.0,
+        "cut_score": 1.0,
+        "cut": "start",
+        "index": 0,
+        "duration": 1.0,
+        "frames": [
+          0
+        ]
+      },
+      {
+        "start": 1.0,
+        "end": 5.5,
+        "cut_score": 0.8582,
+        "cut": "cut",
+        "index": 1,
+        "duration": 4.5,
+        "frames": [
+          1
+        ]
+      },
+      {
+        "start": 5.5,
+        "end": 16.0,
+        "cut_score": 0.0805,
+        "cut": "drift",
+        "index": 2,
+        "duration": 10.5,
+        "frames": [
+          2
+        ]
+      },
+      {
+        "start": 16.0,
+        "end": 23.5,
+        "cut_score": 0.083,
+        "cut": "drift",
+        "index": 3,
+        "duration": 7.5,
+        "frames": [
+          3
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "index": 0,
+        "scene": 0,
+        "time": 0.5,
+        "timecode": "00:00",
+        "path": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/frames/frame_000_00000_500s.jpg",
+        "sharpness": 1895.5,
+        "brightness": 119.5,
+        "dhash": "9595959595959595",
+        "ocr": {
+          "text": "",
+          "lines": [],
+          "word_count": 0,
+          "mean_conf": null,
+          "variant": "gray",
+          "langs": "spa+eng",
+          "size": [
+            982,
+            540
+          ]
+        },
+        "speech_near": ""
+      },
+      {
+        "index": 1,
+        "scene": 1,
+        "time": 2.0,
+        "timecode": "00:02",
+        "path": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/frames/frame_001_00002_000s.jpg",
+        "sharpness": 1395.4,
+        "brightness": 243.4,
+        "dhash": "d999cb880b1910c0",
+        "ocr": {
+          "text": "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n3 invoices this month\nNumber Customer\n#1041 Harbor Books\n#1042 Maple Bakery\n#1043 Ridge Cycling\nTotal $2,430\nAmount\n$320\n$1,250\n$860\nNew invoice\nStatus\nPaid\nPaid\nOpen",
+          "lines": [
+            {
+              "text": "Little Ledger",
+              "conf": 95.5,
+              "box": [
+                66,
+                37,
+                126,
+                20
+              ]
+            },
+            {
+              "text": "Dashboard",
+              "conf": 96.0,
+              "box": [
+                36,
+                107,
+                85,
+                13
+              ]
+            },
+            {
+              "text": "Invoices",
+              "conf": 95.0,
+              "box": [
+                34,
+                155,
+                68,
+                14
+              ]
+            },
+            {
+              "text": "Customers",
+              "conf": 95.0,
+              "box": [
+                35,
+                206,
+                85,
+                12
+              ]
+            },
+            {
+              "text": "Settings",
+              "conf": 96.0,
+              "box": [
+                35,
+                256,
+                63,
+                16
+              ]
+            },
+            {
+              "text": "p Jane Doe",
+              "conf": 90.3,
+              "box": [
+                37,
+                478,
+                96,
+                20
+              ]
+            },
+            {
+              "text": "J",
+              "conf": 94.0,
+              "box": [
+                29,
+                487,
+                6,
+                13
+              ]
+            },
+            {
+              "text": "Invoices",
+              "conf": 96.0,
+              "box": [
+                317,
+                51,
+                130,
+                26
+              ]
+            },
+            {
+              "text": "3 invoices this month",
+              "conf": 96.0,
+              "box": [
+                317,
+                101,
+                167,
+                12
+              ]
+            },
+            {
+              "text": "Number Customer",
+              "conf": 96.0,
+              "box": [
+                338,
+                166,
+                208,
+                21
+              ]
+            },
+            {
+              "text": "#1041 Harbor Books",
+              "conf": 94.0,
+              "box": [
+                337,
+                221,
+                247,
+                12
+              ]
+            },
+            {
+              "text": "#1042 Maple Bakery",
+              "conf": 95.7,
+              "box": [
+                337,
+                276,
+                246,
+                17
+              ]
+            },
+            {
+              "text": "#1043 Ridge Cycling",
+              "conf": 95.3,
+              "box": [
+                337,
+                330,
+                243,
+                17
+              ]
+            },
+            {
+              "text": "Total $2,430",
+              "conf": 96.0,
+              "box": [
+                316,
+                391,
+                114,
+                18
+              ]
+            },
+            {
+              "text": "Amount",
+              "conf": 95.0,
+              "box": [
+                679,
+                170,
+                59,
+                11
+              ]
+            },
+            {
+              "text": "$320",
+              "conf": 96.0,
+              "box": [
+                680,
+                221,
+                37,
+                13
+              ]
+            },
+            {
+              "text": "$1,250",
+              "conf": 96.0,
+              "box": [
+                680,
+                276,
+                52,
+                15
+              ]
+            },
+            {
+              "text": "$860",
+              "conf": 96.0,
+              "box": [
+                680,
+                330,
+                37,
+                14
+              ]
+            },
+            {
+              "text": "New invoice",
+              "conf": 96.0,
+              "box": [
+                808,
+                56,
+                98,
+                14
+              ]
+            },
+            {
+              "text": "Status",
+              "conf": 96.0,
+              "box": [
+                815,
+                170,
+                44,
+                11
+              ]
+            },
+            {
+              "text": "Paid",
+              "conf": 96.0,
+              "box": [
+                825,
+                222,
+                27,
+                11
+              ]
+            },
+            {
+              "text": "Paid",
+              "conf": 96.0,
+              "box": [
+                825,
+                277,
+                27,
+                11
+              ]
+            },
+            {
+              "text": "Open",
+              "conf": 96.0,
+              "box": [
+                825,
+                332,
+                34,
+                14
+              ]
+            }
+          ],
+          "word_count": 38,
+          "mean_conf": 95.2,
+          "variant": "gray",
+          "langs": "spa+eng",
+          "size": [
+            982,
+            540
+          ]
+        },
+        "speech_near": ""
+      },
+      {
+        "index": 2,
+        "scene": 2,
+        "time": 10.5,
+        "timecode": "00:10",
+        "path": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/frames/frame_002_00010_500s.jpg",
+        "sharpness": 1953.5,
+        "brightness": 244.0,
+        "dhash": "d89cd09910111cdc",
+        "ocr": {
+          "text": "Little Ledger\nNew invoice\nDashboard Fill in who pays and how much.\nInvoices\nCustomer\nCustomers\nAcme Studio\nSettings\nAmount\n2400]\nNote\nWhat is it for?\nSave invoice Cancel\nJD Jane Doe",
+          "lines": [
+            {
+              "text": "Little Ledger",
+              "conf": 96.0,
+              "box": [
+                66,
+                37,
+                126,
+                20
+              ]
+            },
+            {
+              "text": "New invoice",
+              "conf": 96.0,
+              "box": [
+                318,
+                53,
+                191,
+                24
+              ]
+            },
+            {
+              "text": "Dashboard Fill in who pays and how much.",
+              "conf": 91.9,
+              "box": [
+                36,
+                101,
+                527,
+                18
+              ]
+            },
+            {
+              "text": "Invoices",
+              "conf": 96.0,
+              "box": [
+                35,
+                155,
+                67,
+                14
+              ]
+            },
+            {
+              "text": "Customer",
+              "conf": 96.0,
+              "box": [
+                346,
+                184,
+                71,
+                11
+              ]
+            },
+            {
+              "text": "Customers",
+              "conf": 90.0,
+              "box": [
+                35,
+                206,
+                85,
+                12
+              ]
+            },
+            {
+              "text": "Acme Studio",
+              "conf": 96.0,
+              "box": [
+                362,
+                222,
+                91,
+                12
+              ]
+            },
+            {
+              "text": "Settings",
+              "conf": 96.0,
+              "box": [
+                35,
+                256,
+                63,
+                16
+              ]
+            },
+            {
+              "text": "Amount",
+              "conf": 95.0,
+              "box": [
+                345,
+                274,
+                59,
+                11
+              ]
+            },
+            {
+              "text": "2400]",
+              "conf": 86.0,
+              "box": [
+                358,
+                308,
+                35,
+                20
+              ]
+            },
+            {
+              "text": "Note",
+              "conf": 96.0,
+              "box": [
+                346,
+                365,
+                34,
+                11
+              ]
+            },
+            {
+              "text": "What is it for?",
+              "conf": 96.0,
+              "box": [
+                358,
+                404,
+                100,
+                11
+              ]
+            },
+            {
+              "text": "Save invoice Cancel",
+              "conf": 96.0,
+              "box": [
+                365,
+                465,
+                203,
+                14
+              ]
+            },
+            {
+              "text": "JD Jane Doe",
+              "conf": 86.7,
+              "box": [
+                29,
+                503,
+                104,
+                23
+              ]
+            }
+          ],
+          "word_count": 31,
+          "mean_conf": 93.5,
+          "variant": "otsu",
+          "langs": "spa+eng",
+          "size": [
+            982,
+            540
+          ]
+        },
+        "speech_near": ""
+      },
+      {
+        "index": 3,
+        "scene": 3,
+        "time": 17.5,
+        "timecode": "00:17",
+        "path": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/frames/frame_003_00017_500s.jpg",
+        "sharpness": 1768.6,
+        "brightness": 240.2,
+        "dhash": "d999cb880b0b11c1",
+        "ocr": {
+          "text": "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n4 invoices this month\nNumber\n#1041\n#1042\n#1043\n#1044\nTotal $4,830\nCustomer\nHarbor Books\nMaple Bakery\nRidge Cycling\nAcme Studio\nAmount\n$320\n$1,250\n$860\n$2,400\nStatus\nPaid\nPaid\nOpen\nOpen\nInvoice saved",
+          "lines": [
+            {
+              "text": "Little Ledger",
+              "conf": 96.0,
+              "box": [
+                66,
+                37,
+                125,
+                20
+              ]
+            },
+            {
+              "text": "Dashboard",
+              "conf": 96.0,
+              "box": [
+                36,
+                107,
+                85,
+                13
+              ]
+            },
+            {
+              "text": "Invoices",
+              "conf": 96.0,
+              "box": [
+                35,
+                155,
+                67,
+                14
+              ]
+            },
+            {
+              "text": "Customers",
+              "conf": 96.0,
+              "box": [
+                35,
+                206,
+                85,
+                12
+              ]
+            },
+            {
+              "text": "Settings",
+              "conf": 96.0,
+              "box": [
+                35,
+                256,
+                63,
+                16
+              ]
+            },
+            {
+              "text": "p Jane Doe",
+              "conf": 90.7,
+              "box": [
+                37,
+                478,
+                96,
+                20
+              ]
+            },
+            {
+              "text": "J",
+              "conf": 94.0,
+              "box": [
+                29,
+                487,
+                6,
+                13
+              ]
+            },
+            {
+              "text": "Invoices",
+              "conf": 96.0,
+              "box": [
+                317,
+                51,
+                130,
+                25
+              ]
+            },
+            {
+              "text": "4 invoices this month",
+              "conf": 93.5,
+              "box": [
+                316,
+                101,
+                168,
+                12
+              ]
+            },
+            {
+              "text": "Number",
+              "conf": 96.0,
+              "box": [
+                339,
+                169,
+                58,
+                11
+              ]
+            },
+            {
+              "text": "#1041",
+              "conf": 96.0,
+              "box": [
+                337,
+                221,
+                46,
+                12
+              ]
+            },
+            {
+              "text": "#1042",
+              "conf": 96.0,
+              "box": [
+                337,
+                276,
+                49,
+                13
+              ]
+            },
+            {
+              "text": "#1043",
+              "conf": 96.0,
+              "box": [
+                337,
+                330,
+                49,
+                13
+              ]
+            },
+            {
+              "text": "#1044",
+              "conf": 96.0,
+              "box": [
+                337,
+                385,
+                50,
+                12
+              ]
+            },
+            {
+              "text": "Total $4,830",
+              "conf": 96.0,
+              "box": [
+                316,
+                445,
+                113,
+                18
+              ]
+            },
+            {
+              "text": "Customer",
+              "conf": 96.0,
+              "box": [
+                476,
+                170,
+                70,
+                11
+              ]
+            },
+            {
+              "text": "Harbor Books",
+              "conf": 96.0,
+              "box": [
+                476,
+                221,
+                108,
+                12
+              ]
+            },
+            {
+              "text": "Maple Bakery",
+              "conf": 96.0,
+              "box": [
+                476,
+                276,
+                107,
+                16
+              ]
+            },
+            {
+              "text": "Ridge Cycling",
+              "conf": 96.0,
+              "box": [
+                476,
+                330,
+                105,
+                16
+              ]
+            },
+            {
+              "text": "Acme Studio",
+              "conf": 95.0,
+              "box": [
+                474,
+                385,
+                100,
+                12
+              ]
+            },
+            {
+              "text": "Amount",
+              "conf": 96.0,
+              "box": [
+                680,
+                170,
+                58,
+                11
+              ]
+            },
+            {
+              "text": "$320",
+              "conf": 96.0,
+              "box": [
+                680,
+                221,
+                37,
+                13
+              ]
+            },
+            {
+              "text": "$1,250",
+              "conf": 96.0,
+              "box": [
+                680,
+                276,
+                52,
+                14
+              ]
+            },
+            {
+              "text": "$860",
+              "conf": 96.0,
+              "box": [
+                680,
+                330,
+                37,
+                13
+              ]
+            },
+            {
+              "text": "$2,400",
+              "conf": 96.0,
+              "box": [
+                680,
+                385,
+                52,
+                14
+              ]
+            },
+            {
+              "text": "Status",
+              "conf": 96.0,
+              "box": [
+                815,
+                170,
+                44,
+                11
+              ]
+            },
+            {
+              "text": "Paid",
+              "conf": 96.0,
+              "box": [
+                826,
+                222,
+                26,
+                11
+              ]
+            },
+            {
+              "text": "Paid",
+              "conf": 96.0,
+              "box": [
+                826,
+                277,
+                26,
+                11
+              ]
+            },
+            {
+              "text": "Open",
+              "conf": 96.0,
+              "box": [
+                825,
+                332,
+                34,
+                14
+              ]
+            },
+            {
+              "text": "Open",
+              "conf": 96.0,
+              "box": [
+                825,
+                387,
+                34,
+                13
+              ]
+            },
+            {
+              "text": "Invoice saved",
+              "conf": 96.0,
+              "box": [
+                816,
+                474,
+                111,
+                14
+              ]
+            }
+          ],
+          "word_count": 43,
+          "mean_conf": 95.3,
+          "variant": "gray",
+          "langs": "spa+eng",
+          "size": [
+            982,
+            540
+          ]
+        },
+        "speech_near": ""
+      }
+    ],
+    "contact_sheets": [
+      "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/contact_sheet_01.jpg"
+    ]
+  },
+  "ocr_spans": [
+    {
+      "start": 2.0,
+      "end": 5.5,
+      "text": "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n3 invoices this month\nNumber Customer\n#1041 Harbor Books\n#1042 Maple Bakery\n#1043 Ridge Cycling\nTotal $2,430\nAmount\n$320\n$1,250\n$860\nNew invoice\nStatus\nPaid\nPaid\nOpen",
+      "frames": [
+        1
+      ],
+      "mean_conf": 95.2
+    },
+    {
+      "start": 10.5,
+      "end": 16.0,
+      "text": "Little Ledger\nNew invoice\nDashboard Fill in who pays and how much.\nInvoices\nCustomer\nCustomers\nAcme Studio\nSettings\nAmount\n2400]\nNote\nWhat is it for?\nSave invoice Cancel\nJD Jane Doe",
+      "frames": [
+        2
+      ],
+      "mean_conf": 93.5
+    },
+    {
+      "start": 17.5,
+      "end": 23.5,
+      "text": "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n4 invoices this month\nNumber\n#1041\n#1042\n#1043\n#1044\nTotal $4,830\nCustomer\nHarbor Books\nMaple Bakery\nRidge Cycling\nAcme Studio\nAmount\n$320\n$1,250\n$860\n$2,400\nStatus\nPaid\nPaid\nOpen\nOpen\nInvoice saved",
+      "frames": [
+        3
+      ],
+      "mean_conf": 95.3
+    }
+  ],
+  "images": [],
+  "original_unmodified": true,
+  "timeline": [
+    {
+      "scene": 0,
+      "start": 0.0,
+      "end": 1.0,
+      "timecode": "00:00:00.000 - 00:00:01.000",
+      "frames": [
+        0
+      ],
+      "speech": "",
+      "speech_segments": [],
+      "onscreen_text": []
+    },
+    {
+      "scene": 1,
+      "start": 1.0,
+      "end": 5.5,
+      "timecode": "00:00:01.000 - 00:00:05.500",
+      "frames": [
+        1
+      ],
+      "speech": "",
+      "speech_segments": [],
+      "onscreen_text": [
+        "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n3 invoices this month\nNumber Customer\n#1041 Harbor Books\n#1042 Maple Bakery\n#1043 Ridge Cycling\nTotal $2,430\nAmount\n$320\n$1,250\n$860\nNew invoice\nStatus\nPaid\nPaid\nOpen"
+      ]
+    },
+    {
+      "scene": 2,
+      "start": 5.5,
+      "end": 16.0,
+      "timecode": "00:00:05.500 - 00:00:16.000",
+      "frames": [
+        2
+      ],
+      "speech": "",
+      "speech_segments": [],
+      "onscreen_text": [
+        "Little Ledger\nNew invoice\nDashboard Fill in who pays and how much.\nInvoices\nCustomer\nCustomers\nAcme Studio\nSettings\nAmount\n2400]\nNote\nWhat is it for?\nSave invoice Cancel\nJD Jane Doe"
+      ]
+    },
+    {
+      "scene": 3,
+      "start": 16.0,
+      "end": 23.5,
+      "timecode": "00:00:16.000 - 00:00:23.500",
+      "frames": [
+        3
+      ],
+      "speech": "",
+      "speech_segments": [],
+      "onscreen_text": [
+        "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n4 invoices this month\nNumber\n#1041\n#1042\n#1043\n#1044\nTotal $4,830\nCustomer\nHarbor Books\nMaple Bakery\nRidge Cycling\nAcme Studio\nAmount\n$320\n$1,250\n$860\n$2,400\nStatus\nPaid\nPaid\nOpen\nOpen\nInvoice saved"
+      ]
+    }
+  ],
+  "keywords": [
+    "invoices",
+    "invoice",
+    "paid",
+    "little",
+    "ledger",
+    "dashboard",
+    "customers",
+    "settings",
+    "jane",
+    "doe",
+    "customer",
+    "amount",
+    "open",
+    "month",
+    "number",
+    "harbor",
+    "books",
+    "maple",
+    "bakery",
+    "ridge"
+  ],
+  "files": [
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/onscreen_text.txt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/onscreen_text.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/onscreen_text.json",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/onscreen_text.vtt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/combined.srt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/combined.vtt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/report.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/report.txt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/claude_brief.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/analysis.json"
+  ],
+  "claude_analysis": "### Summary\nA 23-second silent screen recording of the \"Little Ledger\" web app (user Jane Doe). The user opens the Invoices page (3 invoices this month, total $2,430), creates a new invoice for Acme Studio for 2,400, saves it, and returns to the list, which now shows 4 invoices and a total of $4,830 with an \"Invoice saved\" confirmation.\n\n### Key points\n- [00:00-00:01] Transition/test pattern (black and white bars), no content.\n- [00:01-00:05] Invoices list: #1041 Harbor Books $320 (Paid), #1042 Maple Bakery $1,250 (Paid), #1043 Ridge Cycling $860 (Open); total $2,430.\n- [00:05-00:16] \"New invoice\" form: Customer = Acme Studio, Amount = 2400, Note empty (\"What is it for?\"), buttons Save invoice / Cancel.\n- [00:16-00:23] List updated: new row #1044 Acme Studio $2,400 (Open); total $4,830; toast \"Invoice saved\".\n\n### Structured notes\n- App: Little Ledger. Navigation: Dashboard, Invoices, Customers, Settings.\n- Totals check: 320 + 1,250 + 860 = 2,430; plus 2,400 = 4,830 (consistent).\n- New invoice status defaults to Open.\n\n### Visual observations\n- No audio track, so there is no transcript; all information comes from frames and OCR.\n- The Note field was left empty.\n\n### Actionable insights / next steps\n- Two open invoices now total $3,260 (#1043 $860 + #1044 $2,400): follow up on payment.\n- Consider making the Note field required, or add a description, so the invoice states what it is for.\n\n### Uncertainties\n- OCR read the amount field as \"2400]\" (text cursor); the list confirms $2,400.\n- OCR picked up stray characters (\"p\", \"J\") from the avatar."
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "title": "new-invoice",
+    "status": "ok",
+    "kind": "video",
+    "input": "https://raw.githubusercontent.com/kjriverarojas/explainroo/main/examples/recording-demo/assets/recordings/new-invoice.webm",
+    "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f",
+    "report": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/report.md",
+    "brief": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/new-invoice_new-invoice-be00290f/claude_brief.md",
+    "sha256": "be00290f9bb9ac0a0170fccb7dab6346f9cf23ded3228b9ce06782604c7976f4",
+    "language": null,
+    "scenes": 4,
+    "resumed_stages": [
+      "vision",
+      "ocr"
+    ],
+    "cache_hits": [],
+    "original_unmodified": true,
+    "timings": {
+      "frames": 0.0,
+      "ocr": 0.0
+    }
+  },
+  {
+    "title": "dns-poster",
+    "status": "ok",
+    "kind": "image",
+    "input": "https://raw.githubusercontent.com/kjriverarojas/explainroo/main/docs/media/dns-poster.jpg",
+    "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95",
+    "report": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/report.md",
+    "brief": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/dns-poster-a034ef95/claude_brief.md",
+    "sha256": "a034ef9560b30efe8f25290d99253518559c4355985b3c2a7823d569b2539563",
+    "language": null,
+    "scenes": 0,
+    "resumed_stages": [
+      "ocr"
+    ],
+    "cache_hits": [],
+    "original_unmodified": true,
+    "timings": {
+      "ocr": 0.0
+    }
+  },
+  {
+    "title": "jfk",
+    "status": "ok",
+    "kind": "audio",
+    "input": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/tests/data/jfk.flac",
+    "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4",
+    "report": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/report.md",
+    "brief": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/claude_brief.md",
+    "sha256": "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715",
+    "language": "en",
+    "scenes": 0,
+    "resumed_stages": [
+      "transcript"
+    ],
+    "cache_hits": [],
+    "original_unmodified": true,
+    "timings": {
+      "transcription": 0.0
+    }
+  },
+  {
+    "title": "File:Example.jpg",
+    "status": "ok",
+    "kind": "image",
+    "input": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+    "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/Example-99bd915a",
+    "report": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/Example-99bd915a/report.md",
+    "brief": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/Example-99bd915a/claude_brief.md",
+    "sha256": "99bd915a3819b1fee3722328ae904dde5459e9b15d56abd98b903c770a2f582c",
+    "language": null,
+    "scenes": 0,
+    "resumed_stages": [
+      "ocr"
+    ],
+    "cache_hits": [],
+    "original_unmodified": true,
+    "timings": {
+      "ocr": 0.0
+    }
+  },
+  {
+    "title": "File:Example.jpg",
+    "status": "ok",
+    "kind": "image",
+    "input": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+    "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/Example-29a3b097",
+    "report": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/Example-29a3b097/report.md",
+    "brief": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/Example-29a3b097/claude_brief.md",
+    "sha256": "29a3b097129c6927283dcd4879ca998a5e80058cc80a5ef534ebbd14bbe71ef2",
+    "language": null,
+    "scenes": 0,
+    "resumed_stages": [
+      "ocr"
+    ],
+    "cache_hits": [],
+    "original_unmodified": true,
+    "timings": {
+      "ocr": 0.0
+    }
+  },
+  {
+    "title": "jfk [jfk].flac",
+    "status": "duplicate",
+    "input": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/tests/data/jfk.flac",
+    "path": "~/media-library/yt-dlp/Generic/2026-12-01/jfk [jfk].flac",
+    "duplicate_of": "~/media-library/yt-dlp/Generic/2026-12-01/jfk [jfk].flac",
+    "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4"
+  }
+]

@@ -1,0 +1,29 @@
+informe_demo
+============
+Kind: video
+Source: http://127.0.0.1:44071/informe_demo.mp4
+Downloaded with: yt-dlp
+Published: 20261201
+Duration: 00:00:19.463
+Resolution: 1280x720
+Spoken language: es (1.00)
+Scenes / frames: 3 / 3
+Keywords: informe, trimestral, roadmap, launch, march, contratar, ingenieros, bienvenido, año, vendimos, animales, next
+Media file: <scratch>/mi-st2/library/yt-dlp/Generic/2026-12-01/informe_demo [informe_demo].mp4
+
+ANALYSIS
+<!-- claude-analysis:start -->
+(not written yet)
+<!-- claude-analysis:end -->
+
+TIMELINE
+[00:00:00.000 - 00:00:07.500] frames [0]
+  speech: Bienvenido al informe trimestral. Este año vendimos 1.150 animales.
+  screen: Informe trimestral 2026 / Ventas: 1.250 unidades
+[00:00:07.500 - 00:00:14.500] frames [1]
+  speech: Next, the roadmap. We plan to launch the new product on March 15th.
+  screen: Quarterly Roadmap / Launch date: March 15
+[00:00:14.500 - 00:00:19.500] frames [2]
+  speech: Como próximo paso, vamos a contratar los ingenieros.
+  screen: Próximos pasos / Contratar dos ingenieros
+

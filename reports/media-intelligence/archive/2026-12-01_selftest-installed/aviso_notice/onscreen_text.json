@@ -1,0 +1,12 @@
+[
+  {
+    "start": null,
+    "end": null,
+    "text": "Reunión el lunes 9:00\nMeeting room B bring the report",
+    "frames": [
+      0
+    ],
+    "mean_conf": 94.8,
+    "source": "127.0.0.1:44071__aviso_notice.png"
+  }
+]

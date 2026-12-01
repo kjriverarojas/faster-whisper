@@ -26,13 +26,18 @@ user's own accounts.
 python3 SKILL/scripts/media_intel.py doctor
 ```
 
-`[doctor] OK` means every tool, the Tesseract `spa`/`eng` data and the
-Whisper `small` model are present. If something is missing, run
-`bash SKILL/setup.sh` (installs from PyPI + apt, downloads the model).
+`[doctor] OK` means every tool, the Tesseract `spa`/`eng` data, the
+Whisper `small` model, Deno (detected by yt-dlp) and yt-dlp-ejs are present.
+If something is missing, run `bash SKILL/setup.sh` (pinned versions from
+`requirements.lock`; installs from PyPI, npm and apt; downloads the model).
+`run` repeats a quick dependency check itself and stops with exit code 3.
 
-A URL that fails with a proxy `403`/blocked-host error means the network
-policy does not allow that site: tell the user which host was blocked (see
-`docs/NETWORK.md`) and ask before requesting a network change.
+Errors are structured (`[error] {json}` lines, `OUT/errors.json`).
+`network_blocked` names the blocked host in `details.host`: tell the user
+and ask before requesting a network change (see `docs/NETWORK.md`; media
+CDNs of YouTube, Instagram, Facebook, TikTok and Vimeo need wildcards that
+only the user can set). `rate_limited`: wait, do not work around it.
+`auth_required`: only use `--cookies` for the user's own account.
 
 ## 2. Run the pipeline
 
@@ -65,6 +70,13 @@ Useful options:
 - `--playlist` to take a whole playlist/gallery page (default: one item).
 - `--library DIR` download library (default `~/media-library`, organised
   `<tool>/<source>/<YYYY-MM-DD>/`, originals + metadata JSON kept).
+- Re-running the same command resumes: URLs already downloaded are not
+  fetched again (`--refresh` to force), finished stages are reused
+  (`--force` to recompute), and transcripts/OCR come from the cache
+  (`--no-cache` to skip). Inputs with identical content are processed once.
+- `--retries N` (default 3) and `--timeout S` bound network retries.
+- Exit codes: 0 ok, 2 some inputs failed (see `errors.json`), 3 missing
+  dependencies.
 
 CPU timing on 4 threads (Small INT8): roughly 0.5-0.7 × real time for
 speech, about 1-3 s per frame for OCR. Long videos: suggest `--max-frames`
@@ -105,6 +117,6 @@ For each item folder in `OUT/` (listed in `OUT/index.md`):
 
 ## Verify
 
-`python3 SKILL/scripts/selftest.py` builds a local test video and image,
-runs the whole pipeline through yt-dlp and gallery-dl on 127.0.0.1 and
-checks 30 results. See `docs/README.md` for details and limitations.
+`cd SKILL && python3 -m pytest tests` runs 19 regression tests, including
+the end-to-end self-test (`scripts/selftest.py`, 30 checks). See
+`docs/README.md` for details and limitations.

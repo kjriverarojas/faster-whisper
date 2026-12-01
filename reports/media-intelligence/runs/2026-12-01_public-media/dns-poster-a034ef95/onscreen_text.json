@@ -1,0 +1,12 @@
+[
+  {
+    "start": null,
+    "end": null,
+    "text": "What is the address of example.com? Y\nResolver\nthe IP address .com servers\nE\nyour browser\n8\nsaved for the next request\nName server\nexplainroo.com",
+    "frames": [
+      0
+    ],
+    "mean_conf": 92.9,
+    "source": "raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg"
+  }
+]

@@ -19,6 +19,9 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+from .state import (MIError, classify, file_fingerprint, read_json, sha256_file,
+                    write_json)
+
 SKILL_DIR = Path(__file__).resolve().parents[2]
 GALLERY_DL_CONFIG = SKILL_DIR / "config" / "gallery-dl.json"
 DEFAULT_LIBRARY = Path(os.environ.get("MI_LIBRARY", "~/media-library")).expanduser()
@@ -90,11 +93,19 @@ def probe(path):
 
 
 # --------------------------------------------------------------------------
-def _ytdlp(url, library, cookies=None, playlist=False):
+def _ytdlp(url, library, cookies=None, playlist=False, retries=3, timeout=30):
     import yt_dlp
 
     base = library / "yt-dlp"
+    backoff = {"http": lambda n: min(2 ** n, 30), "fragment": lambda n: min(2 ** n, 30),
+               "extractor": lambda n: min(2 ** n, 30)}
     opts = {
+        # bounded retries with exponential back-off (max 30 s per wait)
+        "retries": retries, "fragment_retries": retries,
+        "extractor_retries": retries, "file_access_retries": 2,
+        "retry_sleep_functions": backoff, "socket_timeout": timeout,
+        # resumable: keep .part files and continue them; never overwrite
+        "continuedl": True, "nopart": False, "overwrites": False,
         # best quality: separate best video + best audio, merged without
         # re-encoding by FFmpeg; fall back to the best single file.
         "format": "bv*+ba/b",
@@ -138,14 +149,21 @@ def _ytdlp_meta(e):
     return {"downloader": "yt-dlp", **{k: e.get(k) for k in keep if e.get(k) is not None}}
 
 
-def _gallerydl(url, library, cookies=None):
+def _gallerydl(url, library, cookies=None, retries=3, timeout=30,
+               process_timeout=1800):
     exe = shutil.which("gallery-dl") or [sys.executable, "-m", "gallery_dl"]
     cmd = ([exe] if isinstance(exe, str) else exe) + [
-        "--config", str(GALLERY_DL_CONFIG), "-d", str(library / "gallery-dl")]
+        "--config", str(GALLERY_DL_CONFIG), "-d", str(library / "gallery-dl"),
+        "-o", f"extractor.retries={retries}", "-o", f"downloader.retries={retries}",
+        "-o", f"extractor.timeout={timeout}", "-o", f"downloader.timeout={timeout}"]
     if cookies:
         cmd += ["--cookies", cookies]
     cmd.append(url)
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True,
+                             timeout=process_timeout)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"gallery-dl: timed out after {process_timeout}s")
     files = []
     for line in res.stdout.splitlines():
         line = line.strip()
@@ -160,8 +178,9 @@ def _gallerydl(url, library, cookies=None):
                     pass
             files.append((_redate(p, meta), meta))
     if not files:
-        raise RuntimeError("gallery-dl: " + (res.stderr.strip().splitlines() or
-                                             ["no files"])[-1])
+        errs = [l for l in res.stderr.strip().splitlines() if "error" in l.lower()]
+        raise RuntimeError("gallery-dl: " + " | ".join(
+            (errs or res.stderr.strip().splitlines() or ["no files"])[-3:]))
     return files
 
 
@@ -214,17 +233,65 @@ def _gallerydl_has_extractor(url):
     return ex.category
 
 
+URL_INDEX = ".mi-url-index.json"     # url -> files already downloaded
+HASH_INDEX = ".mi-hash-index.json"   # sha256 -> first path with that content
+
+
+def _index(library, name):
+    return read_json(Path(library) / name, {}) or {}
+
+
+def register(library, url, files):
+    """Record downloaded files in the library indexes. Returns
+    [(path, meta, duplicate_of_or_None)]."""
+    library = Path(library)
+    urls, hashes = _index(library, URL_INDEX), _index(library, HASH_INDEX)
+    out = []
+    for p, meta in files:
+        digest = sha256_file(p)
+        meta["sha256"] = digest
+        first = hashes.get(digest)
+        dup = first if first and first != str(p) and Path(first).exists() else None
+        if not dup:
+            hashes[digest] = str(p)
+        else:
+            meta["duplicate_of"] = dup
+        out.append((p, meta, dup))
+    if url:
+        urls[url] = [{"path": str(p), "sha256": m["sha256"],
+                      "meta": {k: v for k, v in m.items() if k != "description"}}
+                     for p, m, _ in out]
+        write_json(library / URL_INDEX, urls)
+    write_json(library / HASH_INDEX, hashes)
+    return out
+
+
+def cached_download(url, library):
+    """Files from an earlier download of the same URL, if all still exist
+    with the same content size (no network access needed)."""
+    entries = _index(library, URL_INDEX).get(url)
+    if not entries or not all(Path(e["path"]).exists() for e in entries):
+        return None
+    return [(Path(e["path"]), dict(e["meta"], cached=True)) for e in entries]
+
+
 def download(url, library=DEFAULT_LIBRARY, cookies=None, prefer=None,
-             playlist=False):
+             playlist=False, retries=3, timeout=30, refresh=False):
     """Download one URL. Returns [(path, metadata)].
 
-    gallery-dl first when it has a site-specific extractor (image hosts,
-    galleries, social sites) or for a direct image link; yt-dlp first
-    otherwise (video/audio sites, direct media links). Each falls back to
-    the other.
+    A URL downloaded before is served from the library (no network) unless
+    refresh=True. gallery-dl goes first when it has a site-specific
+    extractor (image hosts, galleries, social sites) or for a direct image
+    link; yt-dlp first otherwise. Each falls back to the other. Raises
+    MIError with a classified code when both fail.
     """
     library = Path(library).expanduser()
     library.mkdir(parents=True, exist_ok=True)
+    if not refresh:
+        hit = cached_download(url, library)
+        if hit:
+            log(f"[download] cached: {url}")
+            return hit
     cat = _gallerydl_has_extractor(url)
     ext = Path(urlparse(url).path).suffix.lower()
     if prefer:
@@ -237,35 +304,61 @@ def download(url, library=DEFAULT_LIBRARY, cookies=None, prefer=None,
     for tool in order:
         try:
             log(f"[download] {tool}: {url}")
-            files = (_gallerydl(url, library, cookies) if tool == "gallery-dl"
-                     else _ytdlp(url, library, cookies, playlist))
+            files = (_gallerydl(url, library, cookies, retries, timeout)
+                     if tool == "gallery-dl"
+                     else _ytdlp(url, library, cookies, playlist, retries, timeout))
             if files:
                 for _, m in files:
                     m.setdefault("source_url", url)
-                return files
+                return [(p, m) for p, m, _ in register(library, url, files)]
         except Exception as e:  # noqa: BLE001 - try the other tool
-            errors.append(f"{tool}: {str(e).strip()[:300]}")
-    raise RuntimeError("download failed; " + " | ".join(errors))
+            errors.append(classify(e, "download", url))
+    # report the most specific cause (a blocked host beats "unsupported")
+    rank = ["network_blocked", "auth_required", "rate_limited", "geo_or_drm",
+            "not_found", "timeout", "network_error", "unsupported", "internal_error"]
+    best = min(errors, key=lambda e: rank.index(e.code) if e.code in rank else 99)
+    best.details = dict(best.details, attempts=[
+        {"tool": t, "code": e.code, "message": e.message[:300]}
+        for t, e in zip(order, errors)])
+    raise best
 
 
 def collect(inputs, library=DEFAULT_LIBRARY, cookies=None, prefer=None,
-            playlist=False):
-    """Turn URLs / files / folders into a list of media items."""
-    items = []
+            playlist=False, retries=3, timeout=30, refresh=False):
+    """Turn URLs / files / folders into media items.
+
+    Returns (items, errors). A failing input does not stop the others.
+    Items with identical content (SHA-256) are flagged 'duplicate_of'.
+    """
+    items, errors = [], []
     for inp in inputs:
-        if is_url(inp):
-            for path, meta in download(inp, library, cookies, prefer, playlist):
-                items.append({"path": path, "source": meta})
-            continue
-        p = Path(inp).expanduser()
-        if p.is_dir():
-            for f in sorted(p.rglob("*")):
-                if f.is_file() and f.suffix.lower() in IMAGE_EXT | AUDIO_EXT | VIDEO_EXT:
-                    items.append({"path": f, "source": {"local_path": str(f.resolve())}})
-        elif p.is_file():
-            items.append({"path": p, "source": {"local_path": str(p.resolve())}})
-        else:
-            raise FileNotFoundError(inp)
+        try:
+            if is_url(inp):
+                for path, meta in download(inp, library, cookies, prefer, playlist,
+                                           retries, timeout, refresh):
+                    items.append({"path": Path(path), "source": meta, "input": inp})
+                continue
+            p = Path(inp).expanduser()
+            if p.is_dir():
+                for f in sorted(p.rglob("*")):
+                    if f.is_file() and f.suffix.lower() in IMAGE_EXT | AUDIO_EXT | VIDEO_EXT:
+                        items.append({"path": f, "input": inp,
+                                      "source": {"local_path": str(f.resolve())}})
+            elif p.is_file():
+                items.append({"path": p, "input": inp,
+                              "source": {"local_path": str(p.resolve())}})
+            else:
+                raise MIError("input", "not_found", f"no such file or folder: {inp}",
+                              "Check the path.", input=inp)
+        except Exception as e:  # noqa: BLE001
+            errors.append(classify(e, "download" if is_url(inp) else "input", inp))
+    seen = {}
     for it in items:
-        it["kind"], it["probe"] = probe(it["path"])
-    return items
+        it["sha256"] = it["source"].get("sha256") or sha256_file(it["path"])
+        it["fingerprint"] = file_fingerprint(it["path"])
+        if it["sha256"] in seen:
+            it["duplicate_of"] = seen[it["sha256"]]
+        else:
+            seen[it["sha256"]] = str(it["path"])
+            it["kind"], it["probe"] = probe(it["path"])
+    return items, errors

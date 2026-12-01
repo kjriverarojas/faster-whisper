@@ -1,0 +1,105 @@
+{
+  "title": "aviso_notice",
+  "kind": "image",
+  "path": "<scratch>/st3/library/gallery-dl/directlink/2026-12-01/127.0.0.1:34393__aviso_notice.png",
+  "out_dir": "<scratch>/st3/out/aviso_notice-fdfbda3c",
+  "source": {
+    "downloader": "gallery-dl",
+    "domain": "127.0.0.1:34393",
+    "path": "",
+    "query": null,
+    "fragment": null,
+    "filename": "aviso_notice",
+    "extension": "png",
+    "category": "directlink",
+    "subcategory": "0.1:34393",
+    "source_url": "http://127.0.0.1:34393/aviso_notice.png",
+    "sha256": "fdfbda3cf8e366c3b02bf4f2c082ad92f7d8cf50f4c4baf33eaf9d55b042e5af"
+  },
+  "probe": {
+    "duration": null,
+    "format": "png_pipe",
+    "size_bytes": 15932,
+    "bit_rate": null,
+    "tags": {},
+    "video": [
+      {
+        "codec_name": "png",
+        "width": 1000,
+        "height": 400,
+        "avg_frame_rate": "25/1",
+        "pix_fmt": "rgb24"
+      }
+    ],
+    "audio": []
+  },
+  "source_sha256": "fdfbda3cf8e366c3b02bf4f2c082ad92f7d8cf50f4c4baf33eaf9d55b042e5af",
+  "hardware": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "timings": {
+    "ocr": 1.53
+  },
+  "resumed_stages": [],
+  "cache_hits": [],
+  "images": [
+    {
+      "index": 0,
+      "path": "<scratch>/st3/library/gallery-dl/directlink/2026-12-01/127.0.0.1:34393__aviso_notice.png",
+      "ocr": {
+        "text": "Reunión el lunes 9:00\nMeeting room B bring the report",
+        "lines": [
+          {
+            "text": "Reunión el lunes 9:00",
+            "conf": 95.5,
+            "box": [
+              64,
+              110,
+              579,
+              39
+            ]
+          },
+          {
+            "text": "Meeting room B bring the report",
+            "conf": 94.3,
+            "box": [
+              64,
+              227,
+              762,
+              45
+            ]
+          }
+        ],
+        "word_count": 10,
+        "mean_conf": 94.8,
+        "variant": "otsu",
+        "langs": "spa+eng",
+        "size": [
+          1000,
+          400
+        ]
+      }
+    }
+  ],
+  "original_unmodified": true,
+  "timeline": [],
+  "keywords": [
+    "reunión",
+    "lunes",
+    "meeting",
+    "room",
+    "bring",
+    "report"
+  ],
+  "files": [
+    "<scratch>/st3/out/aviso_notice-fdfbda3c/onscreen_text.txt",
+    "<scratch>/st3/out/aviso_notice-fdfbda3c/onscreen_text.md",
+    "<scratch>/st3/out/aviso_notice-fdfbda3c/onscreen_text.json",
+    "<scratch>/st3/out/aviso_notice-fdfbda3c/report.md",
+    "<scratch>/st3/out/aviso_notice-fdfbda3c/report.txt",
+    "<scratch>/st3/out/aviso_notice-fdfbda3c/claude_brief.md",
+    "<scratch>/st3/out/aviso_notice-fdfbda3c/analysis.json"
+  ]
+}

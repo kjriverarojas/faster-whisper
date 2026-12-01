@@ -102,19 +102,33 @@ def _norm(s):
     return re.sub(r"\W+", " ", s.lower()).strip()
 
 
+def ocr_cached(path, langs=DEFAULT_LANGS, min_conf=55, cache=None):
+    """ocr_image with a persistent cache keyed by image SHA-256 + settings."""
+    if cache is None:
+        return ocr_image(path, langs, min_conf)
+    from .state import params_key, sha256_file
+    key = sha256_file(path)[:32] + "-" + params_key(
+        {"langs": langs, "min_conf": min_conf, "v": 1,
+         "tesseract": str(pytesseract.get_tesseract_version())})
+    hit = cache.get("ocr", key)
+    if hit is not None:
+        return dict(hit, cached=True)
+    return cache.put("ocr", key, ocr_image(path, langs, min_conf))
+
+
 def ocr_frames(frames, langs=DEFAULT_LANGS, min_conf=55, similarity=0.85,
-               skip_duplicates=True):
+               skip_duplicates=True, cache=None):
     """OCR each frame dict ({index,time,path,...}); add 'ocr' to it and
     return merged text spans [{start,end,text,frames}]."""
     spans = []
-    cache = {}
+    seen = {}
     for fr in frames:
         dup = fr.get("duplicate_of")
-        if skip_duplicates and dup is not None and dup in cache:
-            fr["ocr"] = dict(cache[dup], copied_from=dup)
+        if skip_duplicates and dup is not None and dup in seen:
+            fr["ocr"] = dict(seen[dup], copied_from=dup)
         else:
-            fr["ocr"] = ocr_image(fr["path"], langs, min_conf)
-            cache[fr["index"]] = fr["ocr"]
+            fr["ocr"] = ocr_cached(fr["path"], langs, min_conf, cache)
+            seen[fr["index"]] = fr["ocr"]
         text = fr["ocr"]["text"].strip()
         if not text:
             continue

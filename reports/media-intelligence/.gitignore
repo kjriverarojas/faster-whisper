@@ -1,0 +1,25 @@
+# Keep text reports; keep media, audio, frames and run state out of Git.
+*.mp4
+*.webm
+*.mkv
+*.mov
+*.avi
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.png
+*.webp
+*.gif
+*.jpg
+*.jpeg
+# contact sheets are small and make the reports reviewable
+!contact_sheet_*.jpg
+frames/
+media/
+src/
+stages/
+state.json
+*.part

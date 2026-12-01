@@ -1,0 +1,10 @@
+[raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg]
+What is the address of example.com? Y
+Resolver
+the IP address .com servers
+E
+your browser
+8
+saved for the next request
+Name server
+explainroo.com

@@ -9,7 +9,7 @@ explains how it works.
 
 | Layer | Tool | Notes |
 | --- | --- | --- |
-| Download (video/audio sites, direct media) | yt-dlp (+ yt-dlp-ejs) | best quality `bv*+ba/b`, merged by FFmpeg without re-encoding; `.info.json`, thumbnail and es/en subtitles kept |
+| Download (video/audio sites, direct media) | yt-dlp (+ yt-dlp-ejs, Deno for YouTube challenges) | best quality `bv*+ba/b`, merged by FFmpeg without re-encoding; `.info.json`, thumbnail and es/en subtitles kept |
 | Download (images, galleries, social/image sites) | gallery-dl | `config/gallery-dl.json`: originals, `.json` metadata sidecar per file, file mtime = publication date, yt-dlp as gallery-dl's video backend |
 | Audio/video processing | FFmpeg / ffprobe | probing, 16 kHz mono WAV, low-res analysis stream, accurate frame grabs |
 | Speech | faster-whisper (CTranslate2) | Small multilingual model; CPU INT8 or CUDA float16; VAD, word timestamps, language detection (optionally restricted to `es,en`) |
@@ -23,7 +23,9 @@ explains how it works.
 ```
 media-intelligence/
   SKILL.md                 how Claude uses the skill
-  setup.sh                 idempotent installer (also the environment setup script)
+  setup.sh                 idempotent, pinned installer (also the environment setup script)
+  requirements.lock        exact Python package versions verified together
+  pytest.ini, tests/       regression tests (python3 -m pytest tests)
   config/gallery-dl.json   gallery-dl settings (copied to ~/.config/gallery-dl/)
   docs/README.md           this file
   docs/NETWORK.md          hosts each source needs
@@ -35,6 +37,7 @@ media-intelligence/
   scripts/mi/vision.py     scenes, frames, contact sheets
   scripts/mi/ocr.py        OCR + TXT/Markdown/JSON writers
   scripts/mi/report.py     timeline, reports, Claude brief, attach-analysis
+  scripts/mi/state.py      hashing, cache, resumable state, structured errors, preflight
 ```
 
 After `setup.sh`, the skill is also installed at
@@ -54,6 +57,20 @@ metadata are moved into the right date folder after download. Files are
 stored exactly as served. Single-file downloads are byte-identical to the
 original, and separate video and audio streams are merged without
 re-encoding. `skip` avoids downloading the same file twice.
+
+## Reliability features
+
+| Feature | How it works |
+| --- | --- |
+| Dependency check | `run` first checks FFmpeg, the Python modules, Tesseract languages and the Whisper model (no model loading). Missing pieces stop the run with exit code 3 and `errors.json`. `doctor` also checks Deno and that yt-dlp detects it, and yt-dlp-ejs. |
+| Structured errors | Every failure becomes `{stage, code, message, hint, retriable, input, details}`: `network_blocked` (with the host), `rate_limited`, `auth_required`, `geo_or_drm`, `not_found`, `unsupported`, `timeout`, `network_error`, `dependency_missing`, `model_missing`, `original_modified`, `internal_error`. Errors are printed as `[error] {json}` lines, collected in `OUT/errors.json` and listed in `index.json`. One failing input never stops the others. Exit codes: 0 = all ok, 2 = some inputs failed, 3 = missing dependencies. |
+| Retry limits | `--retries N` (default 3) bounds yt-dlp's HTTP, fragment, extractor and file-access retries (exponential back-off, at most 30 s per wait) and gallery-dl's retries. `--timeout` sets the socket timeout. A gallery-dl process is stopped after 30 min. |
+| Download cache | `<library>/.mi-url-index.json` maps each URL to its files. The same URL is served from the library without network access unless `--refresh` is given. Interrupted downloads resume from their `.part` files, and existing files are never overwritten. |
+| Duplicate detection | `<library>/.mi-hash-index.json` maps SHA-256 → first file. A new download with known content is flagged `duplicate_of`. In a run, inputs with identical content are processed once; the others appear in `index.json` as `"status": "duplicate"`. |
+| Processing cache | `~/.cache/media-intelligence` (`MI_CACHE`) stores transcripts by (media hash, model, language options) and OCR results by (frame/image hash, languages, confidence, Tesseract version). `--no-cache` disables it. |
+| Resumable processing | Each item folder is named `<title>-<hash8>` and has `state.json` plus `stages/{transcript,vision,ocr}.json`, written atomically as soon as each stage finishes. A re-run skips stages whose input hash, parameters and files are unchanged. `--force` recomputes everything. |
+| Originals unmodified | Inputs are only opened for reading. The SHA-256 is computed before and after processing (`source_sha256`, `original_unmodified` in `analysis.json`); a mismatch is an `original_modified` error. Downloads are byte-identical to the source. No metadata is embedded in media files; it goes to sidecar JSON files. |
+| Portable reports | `analysis.json`, `index.json`, `report.*` and `claude_brief.md` write the home directory as `~`. |
 
 ## Video analysis (CPU-optimised)
 
@@ -106,8 +123,9 @@ scene.
 
 ## Limitations
 
-- **Network:** only allowed hosts work (see `NETWORK.md`). YouTube needs a
-  wildcard CDN host and a JS runtime (Deno), which are not set up here.
+- **Network:** only allowed hosts work (see `NETWORK.md`). YouTube pages,
+  player JS and challenge solving (Deno) work here, but YouTube media
+  downloads need the `*.googlevideo.com` wildcard, which is not allowed.
   Wikimedia's API rate-limits anonymous clients (HTTP 429).
 - **Speed (CPU, 4 threads, Small INT8):** speech runs at about 0.45–0.65 ×
   real time; OCR takes about 1–3 s per frame. A one-hour video takes roughly
@@ -122,8 +140,9 @@ scene.
   not always.
 - **OCR:** Tesseract suits printed text, UIs and slides. Handwriting,
   stylised fonts, small or low-contrast text, and text on busy video are
-  unreliable. Text that appears and disappears between sampled frames is
-  missed.
+  unreliable. Rotated text is not detected (no orientation correction), and
+  light text on mid-tone boxes can be missed. Text that appears and
+  disappears between sampled frames is missed.
 - **Scenes:** fades and camera motion can create extra drift segments,
   which the frame cap merges. Very fast cuts under `--min-scene` (1 s) are
   merged.
@@ -134,6 +153,18 @@ scene.
 
 ## Tests
 
-`python3 scripts/selftest.py [WORKDIR]` generates a 3-slide Spanish/English
-narrated video and a text image, serves them on 127.0.0.1, runs the whole
-pipeline through yt-dlp and gallery-dl, and checks 30 results.
+```bash
+cd SKILL && python3 -m pytest tests -v            # 19 tests, about 1-3 min
+python3 -m pytest tests -m "not slow"             # skip the end-to-end self-test
+python3 scripts/selftest.py [WORKDIR]             # end-to-end only
+```
+
+`scripts/selftest.py` generates a 3-slide Spanish/English narrated video and
+a text image, serves them on 127.0.0.1, runs the whole pipeline through
+yt-dlp and gallery-dl, and checks 30 results. `tests/test_media_intel.py`
+covers error classification, the cache, the resume rules, portable paths,
+atomic writes, fatal preflight errors, resume after an interrupted run, the
+cache across output folders, `--force`, duplicate inputs, error isolation,
+the download cache (no network on a second run), library duplicate
+detection, bounded retries against a failing server, the blocked-host
+report, and that originals stay byte-identical (SHA-256 and mtime).

@@ -2,29 +2,54 @@
 
 The cloud environment allows only listed hosts (plus package registries).
 A blocked host shows up as `403 Forbidden (agent proxy: no rule or network
-setting allows this host)` or `CONNECT tunnel failed, response 403`.
-Ask the user before any change; changes are made in the environment
-settings (exact host names, no wildcards from Claude).
+setting allows this host)`. media-intel reports it as a structured error with
+`"code": "network_blocked"` and the host in `details.host`.
 
-## Needed by the toolchain itself
+Rules for Claude: ask the user before any change, request exact hosts only,
+and never route around the proxy or a site's limits (no fake browser
+user agents, no mirrors, no wildcards requested from a session; a wildcard is
+a decision the user makes in the environment settings).
+
+Status legend: **verified** = tested in this environment on 2026-12-01;
+**source** = taken from the yt-dlp / gallery-dl extractor code, not tested
+here.
+
+## Toolchain
 
 | Purpose | Hosts | Status |
 | --- | --- | --- |
-| pip packages | pypi.org, files.pythonhosted.org | allowed by default (package managers) |
-| apt (Tesseract, espeak-ng) | Ubuntu mirrors | allowed by default (package managers) |
-| Whisper model download | huggingface.co, us.aws.cdn.hf.co | allowed |
-| (also added, may be unused) | cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, transfer.xethub.hf.co, cdn-lfs.hf.co, cdn-lfs-us-1.hf.co | allowed |
-| skill bootstrap (`git clone`) | github.com | reachable |
-| direct files on GitHub | raw.githubusercontent.com | reachable |
+| pip, npm (Deno), apt | pypi.org, files.pythonhosted.org, registry.npmjs.org, Ubuntu mirrors | allowed by default (package managers); verified |
+| Whisper model | huggingface.co, us.aws.cdn.hf.co | allowed; verified (both Xet and plain HTTP go to us.aws.cdn.hf.co) |
+| (added earlier, not needed by the verified path) | cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, transfer.xethub.hf.co, cdn-lfs.hf.co, cdn-lfs-us-1.hf.co | allowed; can be removed |
+| skill bootstrap (`git clone`), GitHub files | github.com, raw.githubusercontent.com | reachable by default; verified |
 
-## Needed per content source (add only for sites the user is authorized to use)
+## Platforms
 
-| Source | Hosts |
-| --- | --- |
-| Wikimedia Commons | commons.wikimedia.org, upload.wikimedia.org (allowed). The API rate-limits anonymous clients (HTTP 429). |
-| YouTube | www.youtube.com, i.ytimg.com, and media on `rr…---sn-….googlevideo.com`. The media host names change per video, so a wildcard `*.googlevideo.com` is needed; that is a decision for the Settings page. yt-dlp also needs Deno (or another JS runtime) for YouTube. |
-| Vimeo | vimeo.com, player.vimeo.com, vod-adaptive-ak.vimeocdn.com (CDN names vary) |
-| Internet Archive | archive.org and the `iaNNNNNN.us.archive.org` storage host of each item |
-| Any other site | the page host plus its media/CDN hosts; run once, read the blocked host from the error, then ask |
+| Platform | Page / API hosts (exact) | Media hosts | Login | Status |
+| --- | --- | --- | --- | --- |
+| **YouTube** | www.youtube.com (allowed) | `rr<N>---sn-<node>.googlevideo.com` (changes per video/region: needs `*.googlevideo.com`); HLS manifests on manifest.googlevideo.com; thumbnails i.ytimg.com | no (bot checks possible) | **verified**: page, player JS, Deno n/sig challenge solving, format list. Media download blocked (googlevideo not allowed). |
+| **Wikimedia Commons** | commons.wikimedia.org (allowed) | upload.wikimedia.org (allowed) | no | **verified**: gallery-dl download + metadata. The API rate-limits anonymous clients (HTTP 429); retries are bounded. |
+| **Vimeo** | vimeo.com, player.vimeo.com, api.vimeo.com | `*.vimeocdn.com` (e.g. vod-adaptive-ak.vimeocdn.com, i.vimeocdn.com), sometimes `*.akamaized.net` | no for public videos | source |
+| **Instagram** | www.instagram.com, i.instagram.com | `*.cdninstagram.com`, `*.fbcdn.net` | usually yes (`--cookies`) | source |
+| **Facebook** | www.facebook.com, m.facebook.com | `*.fbcdn.net` (video-*, scontent-*) | usually yes | source |
+| **TikTok** | www.tiktok.com, vm.tiktok.com / vt.tiktok.com (short links) | `*.tiktokcdn.com`, `*.tiktokcdn-us.com`, `v*-webapp-prime.tiktok.com` | sometimes | source |
+| **Internet Archive** | archive.org | `ia<N>.us.archive.org` (per item) | no | source |
+| Direct file links | the file's host | same | no | verified (raw.githubusercontent.com, 127.0.0.1) |
 
-Local files and `http://127.0.0.1` URLs need no network permission.
+Every listed platform except Wikimedia Commons serves media from CDN host
+names that change per request. Exact-host allowlists therefore cannot make
+their downloads reliable; they need the wildcard in the environment settings.
+Instagram, Facebook and often TikTok also need a login. Use `--cookies` only
+with the user's own account and only for content they may download.
+
+## Finding a missing host
+
+Run the command once. The structured error names the blocked host:
+
+```bash
+media-intel download URL --retries 0
+# [error] {"stage": "download", "code": "network_blocked", "details": {"host": "…"}, …}
+```
+
+YouTube media hosts can be listed without downloading:
+`yt-dlp -g -f 18 URL | sed -E 's#^(https?://[^/]+).*#\1#'`.
