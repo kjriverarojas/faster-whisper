@@ -214,6 +214,28 @@ def classify(exc, stage, input=None):
 
 
 # -------------------------------------------------------------- preflight --
+def model_cached(model="small"):
+    """Path of a locally cached faster-whisper model, or None.
+
+    A download pinned to a commit (setup.sh) creates no refs/main, so a plain
+    local_files_only lookup misses it; fall back to any complete snapshot."""
+    if Path(model).exists():
+        return str(model)
+    repo = model if "/" in model else f"Systran/faster-whisper-{model}"
+    try:
+        from huggingface_hub import snapshot_download
+        return snapshot_download(repo, local_files_only=True)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from huggingface_hub import constants
+        base = Path(constants.HF_HUB_CACHE) / ("models--" + repo.replace("/", "--"))
+        snaps = sorted((base / "snapshots").glob("*/model.bin"))
+        return str(snaps[-1].parent) if snaps else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def preflight(need_asr=True, need_vision=True, need_ocr=True, need_download=False,
               model="small", ocr_langs="spa+eng"):
     """Fast dependency check (no model loading). Returns list of MIError."""
@@ -242,17 +264,13 @@ def preflight(need_asr=True, need_vision=True, need_ocr=True, need_download=Fals
         if importlib.util.find_spec(mod) is None:
             miss(f"python module {mod}", hint)
     if need_asr and importlib.util.find_spec("faster_whisper"):
-        if not Path(model).exists():
-            try:
-                from huggingface_hub import snapshot_download
-                snapshot_download(f"Systran/faster-whisper-{model}", local_files_only=True)
-            except Exception:
-                errs.append(MIError(
-                    "preflight", "model_missing",
-                    f"Whisper model '{model}' is not in the local cache",
-                    "It will be downloaded on first use if huggingface.co and "
-                    "us.aws.cdn.hf.co are allowed; otherwise run setup.sh.",
-                    retriable=True))
+        if not model_cached(model):
+            errs.append(MIError(
+                "preflight", "model_missing",
+                f"Whisper model '{model}' is not in the local cache",
+                "It will be downloaded on first use if huggingface.co, "
+                "us.aws.cdn.hf.co and us.gcp.cdn.hf.co are allowed; "
+                "otherwise run setup.sh.", retriable=True))
     if need_ocr:
         if not shutil.which("tesseract"):
             miss("tesseract", "apt-get install tesseract-ocr")

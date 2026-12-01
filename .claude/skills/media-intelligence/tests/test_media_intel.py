@@ -162,6 +162,18 @@ def test_portable_hides_home():
         {"p": ["~/media-library/a.mp4"]}
 
 
+def test_model_cached_without_refs(tmp_path, monkeypatch):
+    """setup.sh downloads a pinned commit: no refs/main, snapshot only."""
+    from huggingface_hub import constants
+    snap = (tmp_path / "models--Systran--faster-whisper-small" / "snapshots" / "abc123")
+    snap.mkdir(parents=True)
+    monkeypatch.setattr(constants, "HF_HUB_CACHE", str(tmp_path))
+    monkeypatch.setenv("HF_HUB_OFFLINE", "1")
+    assert state.model_cached("small") is None            # no model.bin yet
+    (snap / "model.bin").write_bytes(b"x")
+    assert state.model_cached("small") == str(snap)
+
+
 def test_atomic_write_json(tmp_path):
     p = state.write_json(tmp_path / "a" / "b.json", {"x": 1})
     assert json.loads(p.read_text()) == {"x": 1}

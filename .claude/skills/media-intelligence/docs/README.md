@@ -154,7 +154,7 @@ scene.
 ## Tests
 
 ```bash
-cd SKILL && python3 -m pytest tests -v            # 19 tests, about 1-3 min
+cd SKILL && python3 -m pytest tests -v            # 20 tests, about 1-3 min
 python3 -m pytest tests -m "not slow"             # skip the end-to-end self-test
 python3 scripts/selftest.py [WORKDIR]             # end-to-end only
 ```

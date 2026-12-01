@@ -117,6 +117,6 @@ For each item folder in `OUT/` (listed in `OUT/index.md`):
 
 ## Verify
 
-`cd SKILL && python3 -m pytest tests` runs 19 regression tests, including
+`cd SKILL && python3 -m pytest tests` runs 20 regression tests, including
 the end-to-end self-test (`scripts/selftest.py`, 30 checks). See
 `docs/README.md` for details and limitations.

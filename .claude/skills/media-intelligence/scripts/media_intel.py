@@ -405,13 +405,8 @@ def cmd_doctor(args):
     from mi import ocr
     rep["tesseract_langs"] = sorted(ocr.available_langs())
     rep["yt_dlp_js"] = _ytdlp_js()
-    try:
-        from huggingface_hub import snapshot_download
-        p = snapshot_download(f"Systran/faster-whisper-{args.model}",
-                              local_files_only=True)
-        rep["whisper_model"] = p
-    except Exception:
-        rep["whisper_model"] = None
+    from mi.state import model_cached
+    rep["whisper_model"] = model_cached(args.model)
     print(json.dumps(rep, indent=2))
     missing = [k for k, v in rep["python"].items() if str(v).startswith("MISSING")]
     missing += [k for k in ("ffmpeg", "ffprobe", "tesseract") if not rep["tools"][k]]
