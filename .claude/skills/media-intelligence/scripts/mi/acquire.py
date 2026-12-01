@@ -268,11 +268,26 @@ def register(library, url, files):
 
 def cached_download(url, library):
     """Files from an earlier download of the same URL, if all still exist
-    with the same content size (no network access needed)."""
+    with the same content (SHA-256 re-checked; no network access needed).
+    A missing or changed file means the URL is downloaded again."""
     entries = _index(library, URL_INDEX).get(url)
-    if not entries or not all(Path(e["path"]).exists() for e in entries):
+    if not entries:
         return None
-    return [(Path(e["path"]), dict(e["meta"], cached=True)) for e in entries]
+    out = []
+    for e in entries:
+        p = Path(e["path"])
+        if not p.exists():
+            log(f"[download] library copy missing, fetching again: {p}")
+            return None
+        digest = sha256_file(p)
+        if digest != e["sha256"]:
+            # keep whatever is there (never destroy data), then re-download
+            aside = p.with_name(f"{p.name}.changed-{digest[:8]}")
+            p.rename(aside)
+            log(f"[download] library copy changed; moved to {aside.name}, fetching again")
+            return None
+        out.append((p, dict(e["meta"], sha256=e["sha256"], cached=True)))
+    return out
 
 
 def download(url, library=DEFAULT_LIBRARY, cookies=None, prefer=None,

@@ -7,6 +7,7 @@ and that originals are never modified.
 """
 
 import functools
+import glob
 import hashlib
 import http.server
 import json
@@ -265,6 +266,13 @@ def test_download_cache_hash_index_and_unmodified(media, tmp_path, env, server):
     r2 = run_cli("download", f"{base}/clip.mp4", "--library", lib, env=env)
     assert r2.returncode == 0 and "cached" in r2.stderr
     assert len(handler.hits) == n                          # no network at all
+    # a changed library copy is not trusted: the URL is fetched again
+    path.write_bytes(b"corrupted")
+    r2b = run_cli("download", f"{base}/clip.mp4", "--library", lib, env=env)
+    assert r2b.returncode == 0 and "fetching again" in r2b.stderr
+    assert len(handler.hits) > n
+    assert sha(path) == sha(media["video"])                # fresh, correct copy
+    assert list(path.parent.glob(glob.escape(path.name) + ".changed-*"))  # kept aside
     # same bytes under another URL → reported as a duplicate in the library
     shutil.copy(media["video"], media["dir"] / "clip_copy.mp4")
     r3 = run_cli("download", f"{base}/clip_copy.mp4", "--library", lib, env=env)
