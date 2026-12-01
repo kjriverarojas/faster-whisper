@@ -10,13 +10,22 @@ REPO=https://github.com/kjriverarojas/faster-whisper
 SK=.claude/skills/media-intelligence
 MODEL_REV=536b0662742c02347bc0e980a01041f333bce120
 DENO_VER=2.9.6
+# Exact skill commit to install. The environment's copy of this script sets it,
+# so each skill update changes the script (and refreshes cached containers).
+SKILL_REV=${SKILL_REV:-}
 
-# 1. Skill source: this folder, else the checkout, else clone (branch, then master)
+# 1. Skill source: this folder; else SKILL_REV; else the checkout; else clone
+#    (branch, then master)
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)
+FW=/opt/fw-tools
 if [ -f "$HERE/SKILL.md" ]; then SRC=$HERE; FW=$(cd "$HERE/../../.." && pwd)
+elif [ -n "$SKILL_REV" ] && rm -rf "$FW" && git init -q "$FW" \
+     && git -C "$FW" fetch -q --depth 1 "$REPO" "$SKILL_REV" \
+     && git -C "$FW" checkout -q FETCH_HEAD && [ -f "$FW/$SK/SKILL.md" ]; then SRC=$FW/$SK
 elif [ -f "faster-whisper/$SK/SKILL.md" ]; then FW=$(cd faster-whisper && pwd); SRC=$FW/$SK
 else
-  FW=/opt/fw-tools; rm -rf "$FW"
+  [ -n "$SKILL_REV" ] && echo "WARN: could not fetch skill commit $SKILL_REV"
+  rm -rf "$FW"
   for BR in claude/eager-noether-934evb master; do
     git clone -q --depth 1 -b "$BR" "$REPO" "$FW" 2>/dev/null && [ -f "$FW/$SK/SKILL.md" ] && break
     rm -rf "$FW"

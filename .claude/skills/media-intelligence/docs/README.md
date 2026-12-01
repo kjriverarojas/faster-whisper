@@ -44,6 +44,15 @@ After `setup.sh`, the skill is also installed at
 `~/.claude/skills/media-intelligence`, with the commands `media-intel`
 (this CLI) and `media-transcribe` (the standalone transcription pipeline).
 
+## Persistent setup (cloud environment)
+
+The environment's setup script is `setup.sh` with one extra line at the top,
+`SKILL_REV=<commit>`. Cloud environments reuse a saved container while the
+setup script stays the same, so a skill update only reaches new sessions when
+the script changes. Pinning the commit makes every update change the script,
+and the installed version is always known. To roll out an update: push it,
+then set `SKILL_REV` in the environment's setup script to the new commit.
+
 ## Download library
 
 ```
