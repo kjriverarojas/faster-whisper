@@ -1,0 +1,29 @@
+[
+  {
+    "start": 2.0,
+    "end": 5.5,
+    "text": "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n3 invoices this month\nNumber Customer\n#1041 Harbor Books\n#1042 Maple Bakery\n#1043 Ridge Cycling\nTotal $2,430\nAmount\n$320\n$1,250\n$860\nNew invoice\nStatus\nPaid\nPaid\nOpen",
+    "frames": [
+      1
+    ],
+    "mean_conf": 95.2
+  },
+  {
+    "start": 10.5,
+    "end": 16.0,
+    "text": "Little Ledger\nNew invoice\nDashboard Fill in who pays and how much.\nInvoices\nCustomer\nCustomers\nAcme Studio\nSettings\nAmount\n2400]\nNote\nWhat is it for?\nSave invoice Cancel\nJD Jane Doe",
+    "frames": [
+      2
+    ],
+    "mean_conf": 93.5
+  },
+  {
+    "start": 17.5,
+    "end": 23.5,
+    "text": "Little Ledger\nDashboard\nInvoices\nCustomers\nSettings\np Jane Doe\nJ\nInvoices\n4 invoices this month\nNumber\n#1041\n#1042\n#1043\n#1044\nTotal $4,830\nCustomer\nHarbor Books\nMaple Bakery\nRidge Cycling\nAcme Studio\nAmount\n$320\n$1,250\n$860\n$2,400\nStatus\nPaid\nPaid\nOpen\nOpen\nInvoice saved",
+    "frames": [
+      3
+    ],
+    "mean_conf": 95.3
+  }
+]

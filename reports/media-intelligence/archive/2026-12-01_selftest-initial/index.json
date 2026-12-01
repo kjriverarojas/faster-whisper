@@ -1,0 +1,28 @@
+[
+  {
+    "title": "informe_demo",
+    "kind": "video",
+    "out_dir": "<scratch>/mi-selftest/out/informe_demo_informe_demo",
+    "report": "<scratch>/mi-selftest/out/informe_demo_informe_demo/report.md",
+    "brief": "<scratch>/mi-selftest/out/informe_demo_informe_demo/claude_brief.md",
+    "language": "es",
+    "scenes": 3,
+    "timings": {
+      "transcription": 10.89,
+      "frames": 1.38,
+      "ocr": 5.0
+    }
+  },
+  {
+    "title": "aviso_notice",
+    "kind": "image",
+    "out_dir": "<scratch>/mi-selftest/out/aviso_notice",
+    "report": "<scratch>/mi-selftest/out/aviso_notice/report.md",
+    "brief": "<scratch>/mi-selftest/out/aviso_notice/claude_brief.md",
+    "language": null,
+    "scenes": 0,
+    "timings": {
+      "ocr": 1.48
+    }
+  }
+]

@@ -1,0 +1,212 @@
+{
+  "language": "es",
+  "language_probability": 1,
+  "language_detection": {
+    "detected": "es",
+    "probability": 0.8624,
+    "es": 0.8624,
+    "en": 0.0178,
+    "used": "es"
+  },
+  "duration": 12.28,
+  "duration_after_vad": 12.28,
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 5.32,
+      "text": "Hola, buenos días. Hoy vamos a probar la transcripción automática en español.",
+      "avg_logprob": -0.2448,
+      "no_speech_prob": 0.1659,
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.28,
+          "word": " Hola,",
+          "probability": 0.7206
+        },
+        {
+          "start": 0.54,
+          "end": 0.8,
+          "word": " buenos",
+          "probability": 0.6885
+        },
+        {
+          "start": 0.8,
+          "end": 1.24,
+          "word": " días.",
+          "probability": 0.9306
+        },
+        {
+          "start": 1.84,
+          "end": 2.04,
+          "word": " Hoy",
+          "probability": 0.9916
+        },
+        {
+          "start": 2.04,
+          "end": 2.32,
+          "word": " vamos",
+          "probability": 0.9913
+        },
+        {
+          "start": 2.32,
+          "end": 2.52,
+          "word": " a",
+          "probability": 0.9839
+        },
+        {
+          "start": 2.52,
+          "end": 2.96,
+          "word": " probar",
+          "probability": 0.9882
+        },
+        {
+          "start": 2.96,
+          "end": 3.06,
+          "word": " la",
+          "probability": 0.9813
+        },
+        {
+          "start": 3.06,
+          "end": 3.84,
+          "word": " transcripción",
+          "probability": 0.9197
+        },
+        {
+          "start": 3.84,
+          "end": 4.6,
+          "word": " automática",
+          "probability": 0.989
+        },
+        {
+          "start": 4.6,
+          "end": 4.8,
+          "word": " en",
+          "probability": 0.9813
+        },
+        {
+          "start": 4.8,
+          "end": 5.32,
+          "word": " español.",
+          "probability": 0.9943
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 5.92,
+      "end": 11.66,
+      "text": "El sistema detecta el idioma, marca el tiempo de cada palabra y filta los silencios.",
+      "avg_logprob": -0.2448,
+      "no_speech_prob": 0.1659,
+      "words": [
+        {
+          "start": 5.92,
+          "end": 6.14,
+          "word": " El",
+          "probability": 0.9727
+        },
+        {
+          "start": 6.14,
+          "end": 6.6,
+          "word": " sistema",
+          "probability": 0.9605
+        },
+        {
+          "start": 6.6,
+          "end": 7.28,
+          "word": " detecta",
+          "probability": 0.6126
+        },
+        {
+          "start": 7.28,
+          "end": 7.4,
+          "word": " el",
+          "probability": 0.9981
+        },
+        {
+          "start": 7.4,
+          "end": 7.92,
+          "word": " idioma,",
+          "probability": 0.9874
+        },
+        {
+          "start": 8.16,
+          "end": 8.48,
+          "word": " marca",
+          "probability": 0.9717
+        },
+        {
+          "start": 8.48,
+          "end": 8.72,
+          "word": " el",
+          "probability": 0.9992
+        },
+        {
+          "start": 8.72,
+          "end": 9.06,
+          "word": " tiempo",
+          "probability": 0.992
+        },
+        {
+          "start": 9.06,
+          "end": 9.34,
+          "word": " de",
+          "probability": 0.3792
+        },
+        {
+          "start": 9.34,
+          "end": 9.62,
+          "word": " cada",
+          "probability": 0.9586
+        },
+        {
+          "start": 9.62,
+          "end": 10.14,
+          "word": " palabra",
+          "probability": 0.9903
+        },
+        {
+          "start": 10.14,
+          "end": 10.38,
+          "word": " y",
+          "probability": 0.9701
+        },
+        {
+          "start": 10.38,
+          "end": 10.76,
+          "word": " filta",
+          "probability": 0.9293
+        },
+        {
+          "start": 10.76,
+          "end": 10.94,
+          "word": " los",
+          "probability": 0.978
+        },
+        {
+          "start": 10.94,
+          "end": 11.66,
+          "word": " silencios.",
+          "probability": 0.9846
+        }
+      ]
+    }
+  ],
+  "source": {
+    "id": "es_sample",
+    "title": "es_sample",
+    "uploader": null,
+    "webpage_url": "http://127.0.0.1:8765/es_sample.wav",
+    "extractor": "generic",
+    "duration": null,
+    "license": null,
+    "source": "http://127.0.0.1:8765/es_sample.wav"
+  },
+  "model": "small",
+  "device": "cpu",
+  "compute_type": "int8",
+  "transcription_seconds": 7.65,
+  "real_time_factor": 0.623
+}

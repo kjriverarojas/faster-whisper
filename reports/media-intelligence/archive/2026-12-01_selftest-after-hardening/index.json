@@ -1,0 +1,40 @@
+[
+  {
+    "title": "informe_demo",
+    "status": "ok",
+    "kind": "video",
+    "input": "http://127.0.0.1:34393/informe_demo.mp4",
+    "out_dir": "<scratch>/st3/out/informe_demo_informe_demo-7c3607bf",
+    "report": "<scratch>/st3/out/informe_demo_informe_demo-7c3607bf/report.md",
+    "brief": "<scratch>/st3/out/informe_demo_informe_demo-7c3607bf/claude_brief.md",
+    "sha256": "7c3607bf6b166e673f57b9d273839ee5bd824cd39eba3752f0ceae9ad88bc2ea",
+    "language": "es",
+    "scenes": 3,
+    "resumed_stages": [],
+    "cache_hits": [],
+    "original_unmodified": true,
+    "timings": {
+      "transcription": 11.02,
+      "frames": 1.41,
+      "ocr": 5.05
+    }
+  },
+  {
+    "title": "aviso_notice",
+    "status": "ok",
+    "kind": "image",
+    "input": "http://127.0.0.1:34393/aviso_notice.png",
+    "out_dir": "<scratch>/st3/out/aviso_notice-fdfbda3c",
+    "report": "<scratch>/st3/out/aviso_notice-fdfbda3c/report.md",
+    "brief": "<scratch>/st3/out/aviso_notice-fdfbda3c/claude_brief.md",
+    "sha256": "fdfbda3cf8e366c3b02bf4f2c082ad92f7d8cf50f4c4baf33eaf9d55b042e5af",
+    "language": null,
+    "scenes": 0,
+    "resumed_stages": [],
+    "cache_hits": [],
+    "original_unmodified": true,
+    "timings": {
+      "ocr": 1.53
+    }
+  }
+]

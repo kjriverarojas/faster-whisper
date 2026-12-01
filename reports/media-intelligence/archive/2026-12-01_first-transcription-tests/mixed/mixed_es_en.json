@@ -1,0 +1,270 @@
+{
+  "language": "es",
+  "language_probability": 1,
+  "language_detection": {
+    "detected": "es",
+    "probability": 0.509,
+    "es": 0.509,
+    "en": 0.1469,
+    "used": "es"
+  },
+  "duration": 19.121,
+  "duration_after_vad": 17.521,
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 5.32,
+      "text": "Hola, buenos días. Hoy vamos a probar la transcripción automática en español.",
+      "avg_logprob": -0.2742,
+      "no_speech_prob": 0.2132,
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.28,
+          "word": " Hola,",
+          "probability": 0.6594
+        },
+        {
+          "start": 0.54,
+          "end": 0.82,
+          "word": " buenos",
+          "probability": 0.632
+        },
+        {
+          "start": 0.82,
+          "end": 1.24,
+          "word": " días.",
+          "probability": 0.8581
+        },
+        {
+          "start": 1.8,
+          "end": 2.04,
+          "word": " Hoy",
+          "probability": 0.9931
+        },
+        {
+          "start": 2.04,
+          "end": 2.32,
+          "word": " vamos",
+          "probability": 0.991
+        },
+        {
+          "start": 2.32,
+          "end": 2.52,
+          "word": " a",
+          "probability": 0.9924
+        },
+        {
+          "start": 2.52,
+          "end": 2.96,
+          "word": " probar",
+          "probability": 0.9852
+        },
+        {
+          "start": 2.96,
+          "end": 3.06,
+          "word": " la",
+          "probability": 0.983
+        },
+        {
+          "start": 3.06,
+          "end": 3.82,
+          "word": " transcripción",
+          "probability": 0.9173
+        },
+        {
+          "start": 3.82,
+          "end": 4.6,
+          "word": " automática",
+          "probability": 0.9853
+        },
+        {
+          "start": 4.6,
+          "end": 4.8,
+          "word": " en",
+          "probability": 0.988
+        },
+        {
+          "start": 4.8,
+          "end": 5.32,
+          "word": " español.",
+          "probability": 0.9839
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 5.94,
+      "end": 11.7,
+      "text": "El sistema nefecta el idioma, marca el tiempo necana palabra y filta los silencios.",
+      "avg_logprob": -0.2742,
+      "no_speech_prob": 0.2132,
+      "words": [
+        {
+          "start": 5.94,
+          "end": 6.14,
+          "word": " El",
+          "probability": 0.9671
+        },
+        {
+          "start": 6.14,
+          "end": 6.58,
+          "word": " sistema",
+          "probability": 0.9603
+        },
+        {
+          "start": 6.58,
+          "end": 7.26,
+          "word": " nefecta",
+          "probability": 0.518
+        },
+        {
+          "start": 7.26,
+          "end": 7.4,
+          "word": " el",
+          "probability": 0.9711
+        },
+        {
+          "start": 7.4,
+          "end": 7.92,
+          "word": " idioma,",
+          "probability": 0.9919
+        },
+        {
+          "start": 8.16,
+          "end": 8.48,
+          "word": " marca",
+          "probability": 0.9839
+        },
+        {
+          "start": 8.48,
+          "end": 8.72,
+          "word": " el",
+          "probability": 0.999
+        },
+        {
+          "start": 8.72,
+          "end": 9.06,
+          "word": " tiempo",
+          "probability": 0.9893
+        },
+        {
+          "start": 9.06,
+          "end": 9.7,
+          "word": " necana",
+          "probability": 0.6588
+        },
+        {
+          "start": 9.7,
+          "end": 10.04,
+          "word": " palabra",
+          "probability": 0.3182
+        },
+        {
+          "start": 10.04,
+          "end": 10.34,
+          "word": " y",
+          "probability": 0.9811
+        },
+        {
+          "start": 10.34,
+          "end": 10.76,
+          "word": " filta",
+          "probability": 0.9055
+        },
+        {
+          "start": 10.76,
+          "end": 10.94,
+          "word": " los",
+          "probability": 0.9827
+        },
+        {
+          "start": 10.94,
+          "end": 11.7,
+          "word": " silencios.",
+          "probability": 0.9736
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 14.1,
+      "end": 18.66,
+      "text": "And our short sentence in English. Muchas gracias por escuchar.",
+      "avg_logprob": -0.2742,
+      "no_speech_prob": 0.2132,
+      "words": [
+        {
+          "start": 14.1,
+          "end": 14.48,
+          "word": " And",
+          "probability": 0.6775
+        },
+        {
+          "start": 14.48,
+          "end": 14.72,
+          "word": " our",
+          "probability": 0.6709
+        },
+        {
+          "start": 14.72,
+          "end": 15.1,
+          "word": " short",
+          "probability": 0.9926
+        },
+        {
+          "start": 15.1,
+          "end": 15.48,
+          "word": " sentence",
+          "probability": 0.662
+        },
+        {
+          "start": 15.48,
+          "end": 15.86,
+          "word": " in",
+          "probability": 0.994
+        },
+        {
+          "start": 15.86,
+          "end": 16.26,
+          "word": " English.",
+          "probability": 0.9283
+        },
+        {
+          "start": 16.76,
+          "end": 17.1,
+          "word": " Muchas",
+          "probability": 0.8812
+        },
+        {
+          "start": 17.1,
+          "end": 17.62,
+          "word": " gracias",
+          "probability": 0.9957
+        },
+        {
+          "start": 17.62,
+          "end": 18.0,
+          "word": " por",
+          "probability": 0.9976
+        },
+        {
+          "start": 18.0,
+          "end": 18.66,
+          "word": " escuchar.",
+          "probability": 0.9942
+        }
+      ]
+    }
+  ],
+  "source": {
+    "title": "mixed_es_en",
+    "source": "~/transcripts-test/src/mixed_es_en.wav"
+  },
+  "model": "small",
+  "device": "cpu",
+  "compute_type": "int8",
+  "transcription_seconds": 9.0,
+  "real_time_factor": 0.471
+}

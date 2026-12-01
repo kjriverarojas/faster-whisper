@@ -1,0 +1,26 @@
+dns-poster
+==========
+Kind: image
+Source: https://raw.githubusercontent.com/kjriverarojas/explainroo/main/docs/media/dns-poster.jpg
+Downloaded with: gallery-dl
+Duration: 00:00:00.040
+Resolution: 1280x720
+Keywords: com, address, example, resolver, servers, browser, saved, next, request, name, server, explainroo
+Media file: <scratch>/real/library/gallery-dl/directlink/2026-12-01/raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg
+
+ANALYSIS
+<!-- claude-analysis:start -->
+(not written yet)
+<!-- claude-analysis:end -->
+
+IMAGE raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg
+What is the address of example.com? Y
+Resolver
+the IP address .com servers
+E
+your browser
+8
+saved for the next request
+Name server
+explainroo.com
+

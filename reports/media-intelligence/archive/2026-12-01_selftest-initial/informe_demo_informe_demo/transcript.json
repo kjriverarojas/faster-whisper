@@ -1,0 +1,233 @@
+{
+  "language": "es",
+  "language_probability": 1,
+  "language_detection": {
+    "detected": "es",
+    "probability": 0.498,
+    "es": 0.498,
+    "en": 0.2104,
+    "used": "es"
+  },
+  "duration": 19.528,
+  "duration_after_vad": 17.232,
+  "transcription_seconds": 6.51,
+  "real_time_factor": 0.333,
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 5.9,
+      "text": "Bienvenido al informe trimestral. Este año vendimos 1.150 animales.",
+      "avg_logprob": -0.3568,
+      "no_speech_prob": 0.069,
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.62,
+          "word": "Bienvenido",
+          "probability": 0.5736
+        },
+        {
+          "start": 0.62,
+          "end": 0.9,
+          "word": "al",
+          "probability": 0.7484
+        },
+        {
+          "start": 0.9,
+          "end": 1.44,
+          "word": "informe",
+          "probability": 0.6931
+        },
+        {
+          "start": 1.44,
+          "end": 2.12,
+          "word": "trimestral.",
+          "probability": 0.8703
+        },
+        {
+          "start": 2.54,
+          "end": 2.84,
+          "word": "Este",
+          "probability": 0.9789
+        },
+        {
+          "start": 2.84,
+          "end": 3.12,
+          "word": "año",
+          "probability": 0.9895
+        },
+        {
+          "start": 3.12,
+          "end": 3.66,
+          "word": "vendimos",
+          "probability": 0.7881
+        },
+        {
+          "start": 3.66,
+          "end": 3.94,
+          "word": "1",
+          "probability": 0.2633
+        },
+        {
+          "start": 3.94,
+          "end": 4.86,
+          "word": ".150",
+          "probability": 0.5509
+        },
+        {
+          "start": 4.86,
+          "end": 5.9,
+          "word": "animales.",
+          "probability": 0.915
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 7.55,
+      "end": 12.91,
+      "text": "Next, the roadmap. We plan to launch the new product on March 15th.",
+      "avg_logprob": -0.3568,
+      "no_speech_prob": 0.069,
+      "words": [
+        {
+          "start": 7.55,
+          "end": 7.95,
+          "word": "Next,",
+          "probability": 0.5777
+        },
+        {
+          "start": 8.33,
+          "end": 8.47,
+          "word": "the",
+          "probability": 0.8208
+        },
+        {
+          "start": 8.47,
+          "end": 8.85,
+          "word": "roadmap.",
+          "probability": 0.7144
+        },
+        {
+          "start": 9.49,
+          "end": 9.63,
+          "word": "We",
+          "probability": 0.9854
+        },
+        {
+          "start": 9.63,
+          "end": 9.93,
+          "word": "plan",
+          "probability": 0.9913
+        },
+        {
+          "start": 9.93,
+          "end": 10.17,
+          "word": "to",
+          "probability": 0.9969
+        },
+        {
+          "start": 10.17,
+          "end": 10.55,
+          "word": "launch",
+          "probability": 0.9969
+        },
+        {
+          "start": 10.55,
+          "end": 10.81,
+          "word": "the",
+          "probability": 0.8493
+        },
+        {
+          "start": 10.81,
+          "end": 11.03,
+          "word": "new",
+          "probability": 0.9896
+        },
+        {
+          "start": 11.03,
+          "end": 11.43,
+          "word": "product",
+          "probability": 0.9883
+        },
+        {
+          "start": 11.43,
+          "end": 11.81,
+          "word": "on",
+          "probability": 0.9754
+        },
+        {
+          "start": 11.81,
+          "end": 12.11,
+          "word": "March",
+          "probability": 0.9479
+        },
+        {
+          "start": 12.11,
+          "end": 12.91,
+          "word": "15th.",
+          "probability": 0.6386
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 14.27,
+      "end": 18.07,
+      "text": "Como próximo paso, vamos a contratar los ingenieros.",
+      "avg_logprob": -0.3568,
+      "no_speech_prob": 0.069,
+      "words": [
+        {
+          "start": 14.27,
+          "end": 14.55,
+          "word": "Como",
+          "probability": 0.939
+        },
+        {
+          "start": 14.55,
+          "end": 14.99,
+          "word": "próximo",
+          "probability": 0.9484
+        },
+        {
+          "start": 14.99,
+          "end": 15.59,
+          "word": "paso,",
+          "probability": 0.9833
+        },
+        {
+          "start": 15.91,
+          "end": 16.11,
+          "word": "vamos",
+          "probability": 0.9902
+        },
+        {
+          "start": 16.11,
+          "end": 16.35,
+          "word": "a",
+          "probability": 0.9983
+        },
+        {
+          "start": 16.35,
+          "end": 16.97,
+          "word": "contratar",
+          "probability": 0.8126
+        },
+        {
+          "start": 16.97,
+          "end": 17.17,
+          "word": "los",
+          "probability": 0.9737
+        },
+        {
+          "start": 17.17,
+          "end": 18.07,
+          "word": "ingenieros.",
+          "probability": 0.9866
+        }
+      ]
+    }
+  ]
+}

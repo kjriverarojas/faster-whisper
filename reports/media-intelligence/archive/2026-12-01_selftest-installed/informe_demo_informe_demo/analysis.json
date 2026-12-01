@@ -1,0 +1,588 @@
+{
+  "title": "informe_demo",
+  "kind": "video",
+  "path": "<scratch>/mi-st2/library/yt-dlp/Generic/2026-12-01/informe_demo [informe_demo].mp4",
+  "out_dir": "<scratch>/mi-st2/out/informe_demo_informe_demo",
+  "source": {
+    "downloader": "yt-dlp",
+    "id": "informe_demo",
+    "title": "informe_demo",
+    "upload_date": "20261201",
+    "timestamp": 1796109794,
+    "webpage_url": "http://127.0.0.1:44071/informe_demo.mp4",
+    "extractor_key": "Generic",
+    "format": "mp4 - unknown",
+    "source_url": "http://127.0.0.1:44071/informe_demo.mp4"
+  },
+  "probe": {
+    "duration": 19.462969,
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "size_bytes": 238189,
+    "bit_rate": 97904,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "encoder": "Lavf60.16.100"
+    },
+    "video": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "25/1",
+        "pix_fmt": "yuv420p"
+      }
+    ],
+    "audio": [
+      {
+        "codec_name": "aac",
+        "sample_rate": "44100",
+        "channels": 1
+      }
+    ]
+  },
+  "hardware": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "timings": {
+    "transcription": 10.93,
+    "frames": 1.32,
+    "ocr": 4.35
+  },
+  "transcript": {
+    "language": "es",
+    "language_probability": 1,
+    "language_detection": {
+      "detected": "es",
+      "probability": 0.498,
+      "es": 0.498,
+      "en": 0.2104,
+      "used": "es"
+    },
+    "duration": 19.528,
+    "duration_after_vad": 17.232,
+    "transcription_seconds": 6.52,
+    "real_time_factor": 0.334,
+    "segments": [
+      {
+        "id": 1,
+        "start": 0.0,
+        "end": 5.9,
+        "text": "Bienvenido al informe trimestral. Este año vendimos 1.150 animales.",
+        "avg_logprob": -0.3568,
+        "no_speech_prob": 0.069,
+        "words": [
+          {
+            "start": 0.0,
+            "end": 0.62,
+            "word": "Bienvenido",
+            "probability": 0.5736
+          },
+          {
+            "start": 0.62,
+            "end": 0.9,
+            "word": "al",
+            "probability": 0.7484
+          },
+          {
+            "start": 0.9,
+            "end": 1.44,
+            "word": "informe",
+            "probability": 0.6931
+          },
+          {
+            "start": 1.44,
+            "end": 2.12,
+            "word": "trimestral.",
+            "probability": 0.8703
+          },
+          {
+            "start": 2.54,
+            "end": 2.84,
+            "word": "Este",
+            "probability": 0.9789
+          },
+          {
+            "start": 2.84,
+            "end": 3.12,
+            "word": "año",
+            "probability": 0.9895
+          },
+          {
+            "start": 3.12,
+            "end": 3.66,
+            "word": "vendimos",
+            "probability": 0.7881
+          },
+          {
+            "start": 3.66,
+            "end": 3.94,
+            "word": "1",
+            "probability": 0.2633
+          },
+          {
+            "start": 3.94,
+            "end": 4.86,
+            "word": ".150",
+            "probability": 0.5509
+          },
+          {
+            "start": 4.86,
+            "end": 5.9,
+            "word": "animales.",
+            "probability": 0.915
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "start": 7.55,
+        "end": 12.91,
+        "text": "Next, the roadmap. We plan to launch the new product on March 15th.",
+        "avg_logprob": -0.3568,
+        "no_speech_prob": 0.069,
+        "words": [
+          {
+            "start": 7.55,
+            "end": 7.95,
+            "word": "Next,",
+            "probability": 0.5777
+          },
+          {
+            "start": 8.33,
+            "end": 8.47,
+            "word": "the",
+            "probability": 0.8208
+          },
+          {
+            "start": 8.47,
+            "end": 8.85,
+            "word": "roadmap.",
+            "probability": 0.7144
+          },
+          {
+            "start": 9.49,
+            "end": 9.63,
+            "word": "We",
+            "probability": 0.9854
+          },
+          {
+            "start": 9.63,
+            "end": 9.93,
+            "word": "plan",
+            "probability": 0.9913
+          },
+          {
+            "start": 9.93,
+            "end": 10.17,
+            "word": "to",
+            "probability": 0.9969
+          },
+          {
+            "start": 10.17,
+            "end": 10.55,
+            "word": "launch",
+            "probability": 0.9969
+          },
+          {
+            "start": 10.55,
+            "end": 10.81,
+            "word": "the",
+            "probability": 0.8493
+          },
+          {
+            "start": 10.81,
+            "end": 11.03,
+            "word": "new",
+            "probability": 0.9896
+          },
+          {
+            "start": 11.03,
+            "end": 11.43,
+            "word": "product",
+            "probability": 0.9883
+          },
+          {
+            "start": 11.43,
+            "end": 11.81,
+            "word": "on",
+            "probability": 0.9754
+          },
+          {
+            "start": 11.81,
+            "end": 12.11,
+            "word": "March",
+            "probability": 0.9479
+          },
+          {
+            "start": 12.11,
+            "end": 12.91,
+            "word": "15th.",
+            "probability": 0.6386
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "start": 14.27,
+        "end": 18.07,
+        "text": "Como próximo paso, vamos a contratar los ingenieros.",
+        "avg_logprob": -0.3568,
+        "no_speech_prob": 0.069,
+        "words": [
+          {
+            "start": 14.27,
+            "end": 14.55,
+            "word": "Como",
+            "probability": 0.939
+          },
+          {
+            "start": 14.55,
+            "end": 14.99,
+            "word": "próximo",
+            "probability": 0.9484
+          },
+          {
+            "start": 14.99,
+            "end": 15.59,
+            "word": "paso,",
+            "probability": 0.9833
+          },
+          {
+            "start": 15.91,
+            "end": 16.11,
+            "word": "vamos",
+            "probability": 0.9902
+          },
+          {
+            "start": 16.11,
+            "end": 16.35,
+            "word": "a",
+            "probability": 0.9983
+          },
+          {
+            "start": 16.35,
+            "end": 16.97,
+            "word": "contratar",
+            "probability": 0.8126
+          },
+          {
+            "start": 16.97,
+            "end": 17.17,
+            "word": "los",
+            "probability": 0.9737
+          },
+          {
+            "start": 17.17,
+            "end": 18.07,
+            "word": "ingenieros.",
+            "probability": 0.9866
+          }
+        ]
+      }
+    ]
+  },
+  "vision": {
+    "video": {
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "duration": 19.462969
+    },
+    "sample_fps": 2.0,
+    "scene_threshold": 0.35,
+    "scenes_detected": 3,
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 7.5,
+        "cut_score": 1.0,
+        "cut": "start",
+        "index": 0,
+        "duration": 7.5,
+        "frames": [
+          0
+        ]
+      },
+      {
+        "start": 7.5,
+        "end": 14.5,
+        "cut_score": 0.9951,
+        "cut": "cut",
+        "index": 1,
+        "duration": 7.0,
+        "frames": [
+          1
+        ]
+      },
+      {
+        "start": 14.5,
+        "end": 19.5,
+        "cut_score": 0.9776,
+        "cut": "cut",
+        "index": 2,
+        "duration": 5.0,
+        "frames": [
+          2
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "index": 0,
+        "scene": 0,
+        "time": 1.5,
+        "timecode": "00:01",
+        "path": "<scratch>/mi-st2/out/informe_demo_informe_demo/frames/frame_000_00001_500s.jpg",
+        "sharpness": 1497.6,
+        "brightness": 54.3,
+        "dhash": "0000d0d868000000",
+        "ocr": {
+          "text": "Informe trimestral 2026\nVentas: 1.250 unidades",
+          "lines": [
+            {
+              "text": "Informe trimestral 2026",
+              "conf": 95.7,
+              "box": [
+                213,
+                230,
+                856,
+                49
+              ]
+            },
+            {
+              "text": "Ventas: 1.250 unidades",
+              "conf": 95.7,
+              "box": [
+                348,
+                418,
+                581,
+                33
+              ]
+            }
+          ],
+          "word_count": 6,
+          "mean_conf": 95.7,
+          "variant": "gray",
+          "langs": "spa+eng",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "speech_near": "Bienvenido al informe trimestral. Este año vendimos 1 .150"
+      },
+      {
+        "index": 1,
+        "scene": 1,
+        "time": 9.0,
+        "timecode": "00:09",
+        "path": "<scratch>/mi-st2/out/informe_demo_informe_demo/frames/frame_001_00009_000s.jpg",
+        "sharpness": 480.4,
+        "brightness": 122.9,
+        "dhash": "0000585878000000",
+        "ocr": {
+          "text": "Quarterly Roadmap\nLaunch date: March 15",
+          "lines": [
+            {
+              "text": "Quarterly Roadmap",
+              "conf": 92.5,
+              "box": [
+                291,
+                230,
+                699,
+                63
+              ]
+            },
+            {
+              "text": "Launch date: March 15",
+              "conf": 95.8,
+              "box": [
+                360,
+                418,
+                560,
+                33
+              ]
+            }
+          ],
+          "word_count": 6,
+          "mean_conf": 94.7,
+          "variant": "gray",
+          "langs": "spa+eng",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "speech_near": "Next, the roadmap. We plan to launch the new product on March"
+      },
+      {
+        "index": 2,
+        "scene": 2,
+        "time": 18.5,
+        "timecode": "00:18",
+        "path": "<scratch>/mi-st2/out/informe_demo_informe_demo/frames/frame_002_00018_500s.jpg",
+        "sharpness": 974.6,
+        "brightness": 63.8,
+        "dhash": "0000686868080000",
+        "ocr": {
+          "text": "Próximos pasos\nContratar dos ingenieros",
+          "lines": [
+            {
+              "text": "Próximos pasos",
+              "conf": 96.0,
+              "box": [
+                363,
+                230,
+                557,
+                64
+              ]
+            },
+            {
+              "text": "Contratar dos ingenieros",
+              "conf": 95.3,
+              "box": [
+                332,
+                418,
+                615,
+                43
+              ]
+            }
+          ],
+          "word_count": 5,
+          "mean_conf": 95.6,
+          "variant": "gray",
+          "langs": "spa+eng",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "speech_near": "paso, vamos a contratar los ingenieros."
+      }
+    ],
+    "contact_sheets": [
+      "<scratch>/mi-st2/out/informe_demo_informe_demo/contact_sheet_01.jpg"
+    ]
+  },
+  "ocr_spans": [
+    {
+      "start": 1.5,
+      "end": 7.5,
+      "text": "Informe trimestral 2026\nVentas: 1.250 unidades",
+      "frames": [
+        0
+      ],
+      "mean_conf": 95.7
+    },
+    {
+      "start": 9.0,
+      "end": 14.5,
+      "text": "Quarterly Roadmap\nLaunch date: March 15",
+      "frames": [
+        1
+      ],
+      "mean_conf": 94.7
+    },
+    {
+      "start": 18.5,
+      "end": 19.5,
+      "text": "Próximos pasos\nContratar dos ingenieros",
+      "frames": [
+        2
+      ],
+      "mean_conf": 95.6
+    }
+  ],
+  "timeline": [
+    {
+      "scene": 0,
+      "start": 0.0,
+      "end": 7.5,
+      "timecode": "00:00:00.000 - 00:00:07.500",
+      "frames": [
+        0
+      ],
+      "speech": "Bienvenido al informe trimestral. Este año vendimos 1.150 animales.",
+      "speech_segments": [
+        1
+      ],
+      "onscreen_text": [
+        "Informe trimestral 2026\nVentas: 1.250 unidades"
+      ]
+    },
+    {
+      "scene": 1,
+      "start": 7.5,
+      "end": 14.5,
+      "timecode": "00:00:07.500 - 00:00:14.500",
+      "frames": [
+        1
+      ],
+      "speech": "Next, the roadmap. We plan to launch the new product on March 15th.",
+      "speech_segments": [
+        2
+      ],
+      "onscreen_text": [
+        "Quarterly Roadmap\nLaunch date: March 15"
+      ]
+    },
+    {
+      "scene": 2,
+      "start": 14.5,
+      "end": 19.5,
+      "timecode": "00:00:14.500 - 00:00:19.500",
+      "frames": [
+        2
+      ],
+      "speech": "Como próximo paso, vamos a contratar los ingenieros.",
+      "speech_segments": [
+        3
+      ],
+      "onscreen_text": [
+        "Próximos pasos\nContratar dos ingenieros"
+      ]
+    }
+  ],
+  "keywords": [
+    "informe",
+    "trimestral",
+    "roadmap",
+    "launch",
+    "march",
+    "contratar",
+    "ingenieros",
+    "bienvenido",
+    "año",
+    "vendimos",
+    "animales",
+    "next",
+    "plan",
+    "new",
+    "product",
+    "próximo",
+    "paso",
+    "ventas",
+    "unidades",
+    "quarterly"
+  ],
+  "files": [
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/transcript.txt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/transcript.json",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/transcript.srt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/transcript.vtt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/onscreen_text.txt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/onscreen_text.md",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/onscreen_text.json",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/onscreen_text.vtt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/combined.srt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/combined.vtt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/report.md",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/report.txt",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/claude_brief.md",
+    "<scratch>/mi-st2/out/informe_demo_informe_demo/analysis.json"
+  ]
+}

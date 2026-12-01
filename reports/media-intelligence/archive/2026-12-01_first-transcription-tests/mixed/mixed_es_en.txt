@@ -1,0 +1,3 @@
+Hola, buenos días. Hoy vamos a probar la transcripción automática en español.
+El sistema nefecta el idioma, marca el tiempo necana palabra y filta los silencios.
+And our short sentence in English. Muchas gracias por escuchar.

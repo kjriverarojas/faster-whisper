@@ -1,0 +1,100 @@
+{
+  "title": "aviso_notice",
+  "kind": "image",
+  "path": "<scratch>/mi-st2/library/gallery-dl/directlink/2026-12-01/127.0.0.1:44071__aviso_notice.png",
+  "out_dir": "<scratch>/mi-st2/out/aviso_notice",
+  "source": {
+    "downloader": "gallery-dl",
+    "domain": "127.0.0.1:44071",
+    "path": "",
+    "query": null,
+    "fragment": null,
+    "filename": "aviso_notice",
+    "extension": "png",
+    "category": "directlink",
+    "subcategory": "0.1:44071",
+    "source_url": "http://127.0.0.1:44071/aviso_notice.png"
+  },
+  "probe": {
+    "duration": null,
+    "format": "png_pipe",
+    "size_bytes": 15932,
+    "bit_rate": null,
+    "tags": {},
+    "video": [
+      {
+        "codec_name": "png",
+        "width": 1000,
+        "height": 400,
+        "avg_frame_rate": "25/1",
+        "pix_fmt": "rgb24"
+      }
+    ],
+    "audio": []
+  },
+  "hardware": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "timings": {
+    "ocr": 1.32
+  },
+  "images": [
+    {
+      "index": 0,
+      "path": "<scratch>/mi-st2/library/gallery-dl/directlink/2026-12-01/127.0.0.1:44071__aviso_notice.png",
+      "ocr": {
+        "text": "Reunión el lunes 9:00\nMeeting room B bring the report",
+        "lines": [
+          {
+            "text": "Reunión el lunes 9:00",
+            "conf": 95.5,
+            "box": [
+              64,
+              110,
+              579,
+              39
+            ]
+          },
+          {
+            "text": "Meeting room B bring the report",
+            "conf": 94.3,
+            "box": [
+              64,
+              227,
+              762,
+              45
+            ]
+          }
+        ],
+        "word_count": 10,
+        "mean_conf": 94.8,
+        "variant": "otsu",
+        "langs": "spa+eng",
+        "size": [
+          1000,
+          400
+        ]
+      }
+    }
+  ],
+  "timeline": [],
+  "keywords": [
+    "reunión",
+    "lunes",
+    "meeting",
+    "room",
+    "bring",
+    "report"
+  ],
+  "files": [
+    "<scratch>/mi-st2/out/aviso_notice/onscreen_text.txt",
+    "<scratch>/mi-st2/out/aviso_notice/onscreen_text.md",
+    "<scratch>/mi-st2/out/aviso_notice/onscreen_text.json",
+    "<scratch>/mi-st2/out/aviso_notice/report.md",
+    "<scratch>/mi-st2/out/aviso_notice/report.txt",
+    "<scratch>/mi-st2/out/aviso_notice/claude_brief.md",
+    "<scratch>/mi-st2/out/aviso_notice/analysis.json"
+  ]
+}

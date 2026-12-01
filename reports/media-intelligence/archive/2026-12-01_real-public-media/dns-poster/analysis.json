@@ -1,0 +1,176 @@
+{
+  "title": "dns-poster",
+  "kind": "image",
+  "path": "<scratch>/real/library/gallery-dl/directlink/2026-12-01/raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg",
+  "out_dir": "<scratch>/real/out/dns-poster",
+  "source": {
+    "downloader": "gallery-dl",
+    "domain": "raw.githubusercontent.com",
+    "path": "kjriverarojas/explainroo/main/docs/media",
+    "query": null,
+    "fragment": null,
+    "filename": "dns-poster",
+    "extension": "jpg",
+    "category": "directlink",
+    "subcategory": "githubusercontent.com",
+    "source_url": "https://raw.githubusercontent.com/kjriverarojas/explainroo/main/docs/media/dns-poster.jpg"
+  },
+  "probe": {
+    "duration": 0.04,
+    "format": "image2",
+    "size_bytes": 94319,
+    "bit_rate": 18863800,
+    "tags": {},
+    "video": [
+      {
+        "codec_name": "mjpeg",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "25/1",
+        "pix_fmt": "yuvj444p"
+      }
+    ],
+    "audio": []
+  },
+  "hardware": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "timings": {
+    "ocr": 2.52
+  },
+  "images": [
+    {
+      "index": 0,
+      "path": "<scratch>/real/library/gallery-dl/directlink/2026-12-01/raw.githubusercontent.com_kjriverarojas_explainroo_main_docs_media_dns-poster.jpg",
+      "ocr": {
+        "text": "What is the address of example.com? Y\nResolver\nthe IP address .com servers\nE\nyour browser\n8\nsaved for the next request\nName server\nexplainroo.com",
+        "lines": [
+          {
+            "text": "What is the address of example.com? Y",
+            "conf": 92.6,
+            "box": [
+              423,
+              62,
+              510,
+              34
+            ]
+          },
+          {
+            "text": "Resolver",
+            "conf": 96.0,
+            "box": [
+              488,
+              385,
+              91,
+              22
+            ]
+          },
+          {
+            "text": "the IP address .com servers",
+            "conf": 90.4,
+            "box": [
+              741,
+              405,
+              327,
+              16
+            ]
+          },
+          {
+            "text": "E",
+            "conf": 83.0,
+            "box": [
+              404,
+              97,
+              6,
+              15
+            ]
+          },
+          {
+            "text": "your browser",
+            "conf": 96.0,
+            "box": [
+              104,
+              436,
+              125,
+              28
+            ]
+          },
+          {
+            "text": "8",
+            "conf": 93.0,
+            "box": [
+              507,
+              493,
+              51,
+              55
+            ]
+          },
+          {
+            "text": "saved for the next request",
+            "conf": 95.6,
+            "box": [
+              419,
+              561,
+              230,
+              26
+            ]
+          },
+          {
+            "text": "Name server",
+            "conf": 96.0,
+            "box": [
+              933,
+              592,
+              134,
+              21
+            ]
+          },
+          {
+            "text": "explainroo.com",
+            "conf": 88.0,
+            "box": [
+              1139,
+              676,
+              108,
+              20
+            ]
+          }
+        ],
+        "word_count": 25,
+        "mean_conf": 92.9,
+        "variant": "gray",
+        "langs": "spa+eng",
+        "size": [
+          1280,
+          720
+        ]
+      }
+    }
+  ],
+  "timeline": [],
+  "keywords": [
+    "com",
+    "address",
+    "example",
+    "resolver",
+    "servers",
+    "browser",
+    "saved",
+    "next",
+    "request",
+    "name",
+    "server",
+    "explainroo"
+  ],
+  "files": [
+    "<scratch>/real/out/dns-poster/onscreen_text.txt",
+    "<scratch>/real/out/dns-poster/onscreen_text.md",
+    "<scratch>/real/out/dns-poster/onscreen_text.json",
+    "<scratch>/real/out/dns-poster/report.md",
+    "<scratch>/real/out/dns-poster/report.txt",
+    "<scratch>/real/out/dns-poster/claude_brief.md",
+    "<scratch>/real/out/dns-poster/analysis.json"
+  ]
+}

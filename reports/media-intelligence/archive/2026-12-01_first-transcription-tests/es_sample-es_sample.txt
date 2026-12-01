@@ -1,0 +1,2 @@
+Hola, buenos días. Hoy vamos a probar la transcripción automática en español.
+El sistema detecta el idioma, marca el tiempo de cada palabra y filta los silencios.

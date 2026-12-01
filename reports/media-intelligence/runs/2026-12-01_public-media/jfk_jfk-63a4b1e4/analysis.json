@@ -1,0 +1,259 @@
+{
+  "title": "jfk",
+  "kind": "audio",
+  "path": "~/media-library/yt-dlp/Generic/2026-12-01/jfk [jfk].flac",
+  "out_dir": "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4",
+  "source": {
+    "downloader": "yt-dlp",
+    "id": "jfk",
+    "title": "jfk",
+    "webpage_url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/tests/data/jfk.flac",
+    "extractor_key": "Generic",
+    "vcodec": "none",
+    "acodec": "flac",
+    "format": "flac - audio only",
+    "source_url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/tests/data/jfk.flac",
+    "sha256": "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715",
+    "cached": true
+  },
+  "probe": {
+    "duration": 11.0,
+    "format": "flac",
+    "size_bytes": 1152693,
+    "bit_rate": 838322,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2mp41",
+      "encoder": "Lavf59.27.100"
+    },
+    "video": [],
+    "audio": [
+      {
+        "codec_name": "flac",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    ]
+  },
+  "source_sha256": "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715",
+  "hardware": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "timings": {
+    "transcription": 0.0
+  },
+  "resumed_stages": [
+    "transcript"
+  ],
+  "cache_hits": [],
+  "transcript": {
+    "language": "en",
+    "language_probability": 1,
+    "language_detection": {
+      "detected": "en",
+      "probability": 0.9548,
+      "es": 0.0011,
+      "en": 0.9548,
+      "used": "en"
+    },
+    "duration": 11.0,
+    "duration_after_vad": 10.424,
+    "transcription_seconds": 5.22,
+    "real_time_factor": 0.475,
+    "segments": [
+      {
+        "id": 1,
+        "start": 0.0,
+        "end": 7.46,
+        "text": "And so, my fellow Americans, ask not what your country can do for you.",
+        "avg_logprob": -0.2044,
+        "no_speech_prob": 0.0598,
+        "words": [
+          {
+            "start": 0.0,
+            "end": 0.52,
+            "word": "And",
+            "probability": 0.7332
+          },
+          {
+            "start": 0.52,
+            "end": 0.86,
+            "word": "so,",
+            "probability": 0.9857
+          },
+          {
+            "start": 1.04,
+            "end": 1.2,
+            "word": "my",
+            "probability": 0.9908
+          },
+          {
+            "start": 1.2,
+            "end": 1.52,
+            "word": "fellow",
+            "probability": 0.9951
+          },
+          {
+            "start": 1.52,
+            "end": 2.1,
+            "word": "Americans,",
+            "probability": 0.9567
+          },
+          {
+            "start": 3.29,
+            "end": 3.71,
+            "word": "ask",
+            "probability": 0.9485
+          },
+          {
+            "start": 3.71,
+            "end": 4.23,
+            "word": "not",
+            "probability": 0.7721
+          },
+          {
+            "start": 4.23,
+            "end": 5.25,
+            "word": "what",
+            "probability": 0.9336
+          },
+          {
+            "start": 5.54,
+            "end": 5.78,
+            "word": "your",
+            "probability": 0.9898
+          },
+          {
+            "start": 5.78,
+            "end": 6.28,
+            "word": "country",
+            "probability": 0.994
+          },
+          {
+            "start": 6.28,
+            "end": 6.62,
+            "word": "can",
+            "probability": 0.9982
+          },
+          {
+            "start": 6.62,
+            "end": 6.86,
+            "word": "do",
+            "probability": 0.999
+          },
+          {
+            "start": 6.86,
+            "end": 7.08,
+            "word": "for",
+            "probability": 0.9971
+          },
+          {
+            "start": 7.08,
+            "end": 7.46,
+            "word": "you.",
+            "probability": 0.9989
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "start": 7.84,
+        "end": 10.34,
+        "text": "Ask what you can do for your country.",
+        "avg_logprob": -0.2044,
+        "no_speech_prob": 0.0598,
+        "words": [
+          {
+            "start": 7.84,
+            "end": 8.48,
+            "word": "Ask",
+            "probability": 0.9738
+          },
+          {
+            "start": 8.48,
+            "end": 8.78,
+            "word": "what",
+            "probability": 0.995
+          },
+          {
+            "start": 8.78,
+            "end": 9.06,
+            "word": "you",
+            "probability": 0.9572
+          },
+          {
+            "start": 9.06,
+            "end": 9.36,
+            "word": "can",
+            "probability": 0.9977
+          },
+          {
+            "start": 9.36,
+            "end": 9.58,
+            "word": "do",
+            "probability": 0.9986
+          },
+          {
+            "start": 9.58,
+            "end": 9.8,
+            "word": "for",
+            "probability": 0.9973
+          },
+          {
+            "start": 9.8,
+            "end": 9.96,
+            "word": "your",
+            "probability": 0.9982
+          },
+          {
+            "start": 9.96,
+            "end": 10.34,
+            "word": "country.",
+            "probability": 0.9987
+          }
+        ]
+      }
+    ]
+  },
+  "original_unmodified": true,
+  "timeline": [
+    {
+      "start": 0.0,
+      "end": 7.46,
+      "timecode": "00:00:00.000 - 00:00:07.460",
+      "speech": "And so, my fellow Americans, ask not what your country can do for you.",
+      "frames": [],
+      "onscreen_text": []
+    },
+    {
+      "start": 7.84,
+      "end": 10.34,
+      "timecode": "00:00:07.840 - 00:00:10.340",
+      "speech": "Ask what you can do for your country.",
+      "frames": [],
+      "onscreen_text": []
+    }
+  ],
+  "keywords": [
+    "ask",
+    "country",
+    "fellow",
+    "americans"
+  ],
+  "files": [
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/transcript.txt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/transcript.json",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/transcript.srt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/transcript.vtt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/combined.srt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/combined.vtt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/report.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/report.txt",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/claude_brief.md",
+    "/home/user/faster-whisper/reports/media-intelligence/runs/2026-12-01_public-media/jfk_jfk-63a4b1e4/analysis.json"
+  ],
+  "claude_analysis": "### Summary\nAn 11-second public-domain excerpt of John F. Kennedy's 1961 inaugural address: \"And so, my fellow Americans, ask not what your country can do for you. Ask what you can do for your country.\"\n\n### Key points\n- [00:00] \"And so, my fellow Americans, ask not what your country can do for you.\"\n- [00:07] \"Ask what you can do for your country.\"\n\n### Structured notes\n- Language: English (detection probability 1.00); 2 segments, 22 timed words; VAD trimmed 11.0 s to about 10.4 s of speech.\n\n### Visual observations\n- Audio only; no frames.\n\n### Actionable insights / next steps\n- Good reference clip for checking transcription accuracy: the output matches the well-known quote word for word.\n\n### Uncertainties\n- None noted; all words were transcribed with high confidence."
+}

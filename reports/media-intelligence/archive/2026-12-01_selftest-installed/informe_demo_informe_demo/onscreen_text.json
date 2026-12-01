@@ -1,0 +1,29 @@
+[
+  {
+    "start": 1.5,
+    "end": 7.5,
+    "text": "Informe trimestral 2026\nVentas: 1.250 unidades",
+    "frames": [
+      0
+    ],
+    "mean_conf": 95.7
+  },
+  {
+    "start": 9.0,
+    "end": 14.5,
+    "text": "Quarterly Roadmap\nLaunch date: March 15",
+    "frames": [
+      1
+    ],
+    "mean_conf": 94.7
+  },
+  {
+    "start": 18.5,
+    "end": 19.5,
+    "text": "Próximos pasos\nContratar dos ingenieros",
+    "frames": [
+      2
+    ],
+    "mean_conf": 95.6
+  }
+]
